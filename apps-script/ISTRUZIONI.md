@@ -62,3 +62,8 @@ Da sapere:
 Nella gestione, sezione Consegne di ogni albero adottato: «Registra conferimento e stampa etichetta» salva la cassetta nella nuova scheda Conferimenti del foglio (si crea da sola), la segna come consegnata nell'area dell'adottante e stampa l'etichetta 4×8 cm con il QR del sito.
 Il gestionale di campo legge questi conferimenti con la password master: Conferimenti → «Collega le adozioni del sito».
 Dopo aver incollato il nuovo Codice.gs: Esegui il deployment → Gestisci deployment → matita → Versione: Nuova → Esegui il deployment.
+
+## Aggiornamento 28 dicembre 2026 · Yellow Month
+Ordini delle cassette con PayPal da yellow-month.html (azioni cassOrdine, cassCrea, cassCattura; schede Cassette e Codici).
+Aperti dall'8 al 31 gennaio 2027. Per provare prima: Proprietà script → YELLOW_PROVA = si, poi cancellarla.
+I codici del gioco (CODICI_YELLOW) stanno solo nella copia incollata su Google, mai qui.

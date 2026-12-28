@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Yellow Month — Super Etna Food</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="description" content="Yellow Month, il mese giallo di Super Etna Food: limoni a 1 € al kg più spedizione dall’8 al 31 gennaio 2027, con il calendario 2027 in regalo.">
+<meta property="og:title" content="Yellow Month: limoni a 1 € al kg · Super Etna Food">
+<meta property="og:description" content="Dall’8 al 31 gennaio 2027, spedizione esclusa. Calendario 2027 in regalo.">
+<meta property="og:image" content="https://www.superetnafood.it/assets/cassetta-limoni-raccolta-2.jpg">
+<meta property="og:url" content="https://www.superetnafood.it/yellow-month.html">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="ds/styles.css">
+<script src="ds/ds-bundle.js"></script>
+<script src="sef-api.js"></script>
+<script data-goatcounter="https://superetnafood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var KEY = 'sef-consenso-analytics';
+  function loadAnalytics() {
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLG2FVLNDM';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-VLG2FVLNDM', { anonymize_ip: true });
+  }
+  function hide(b) { b.style.display = 'none'; }
+  function init() {
+    var b = document.getElementById('privacy-banner');
+    if (!b) return;
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'si') { hide(b); loadAnalytics(); return; }
+    if (saved === 'no') { hide(b); return; }
+    b.style.display = 'block';
+    var ok = document.getElementById('privacy-accetta');
+    var no = document.getElementById('privacy-rifiuta');
+    if (ok) ok.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, 'si'); } catch (e) {}
+      hide(b); loadAnalytics();
+    });
+    if (no) no.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, 'no'); } catch (e) {}
+      hide(b);
+    });
+  }
+  var t = setInterval(function () { if (document.getElementById('privacy-banner')) { clearInterval(t); init(); } }, 200);
+  setTimeout(function () { clearInterval(t); }, 8000);
+})();
+</script>
+
+<link rel="stylesheet" href="fonts/caratteri.css">
+<style>
+  :root { --font-heading: 'Young Serif', Georgia, serif; --font-body: 'Instrument Sans', system-ui, sans-serif; font-synthesis-weight: none; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--font-body); font-size: 17px; text-wrap: pretty; overflow-x: hidden; }
+  h1, h2, h3, blockquote, th, .nav-brand { font-family: var(--font-heading); }
+  .nav, .btn, .table td, .tag { font-family: var(--font-body); }
+  a { color: #0A5806; }
+  a:hover { color: #0D6E08; }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid #E8A838; outline-offset: 2px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "kicker photo" "text photo"; align-items: center; column-gap: clamp(24px, 4vw, 48px); }
+  .hero-kicker { grid-area: kicker; align-self: end; }
+  .hero-text { grid-area: text; }
+  .hero-photo { grid-area: photo; }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; grid-template-areas: "kicker" "photo" "text"; row-gap: 20px; }
+    .hero-kicker { align-self: auto; }
+  }
+
+  image-slot, image-slot * { touch-action: pan-y !important; }
+  @media (pointer: coarse) { image-slot { pointer-events: none !important; } }
+  .nav-toggle { display: none; }
+  .nav-burger { display: none; }
+  .nav-links { display: flex; align-items: center; flex-wrap: nowrap; gap: clamp(5px, 0.8vw, 10px); flex: 1 1 auto; min-width: 0; }
+  .nav-links > a.nav-plate:first-child { margin-left: auto; }
+  .nav-links > a.nav-plate[href^="zafferano"] { padding-left: clamp(6px, 1.05vw, 17px); padding-right: clamp(6px, 1.05vw, 17px); }
+  .nav-links > a.nav-plate[href^="limoni"] { padding-left: clamp(14px, 2.3vw, 40px); padding-right: clamp(14px, 2.3vw, 40px); }
+  .nav-links > a.nav-plate[href^="chi-siamo"] { padding-left: clamp(14px, 2.3vw, 40px); padding-right: clamp(14px, 2.3vw, 40px); }
+  .nav-links > a.btn { margin-left: auto; flex: 0 1 auto; height: 76px; padding-left: clamp(14px, 1.8vw, 28px); padding-right: clamp(14px, 1.8vw, 28px); white-space: nowrap; box-sizing: border-box; align-items: center; }
+  .nav { padding-left: max(clamp(16px, 5vw, 72px), calc((100% - 1280px) / 2 + clamp(16px, 5vw, 72px))) !important; padding-right: max(clamp(16px, 5vw, 72px), calc((100% - 1280px) / 2 + clamp(16px, 5vw, 72px))) !important; }
+  @media (max-width: 1180px) {
+    .nav { padding: 10px clamp(16px, 5vw, 72px) !important; align-items: center; }
+    .nav-brand img { height: 46px !important; }
+    .nav-burger { margin-left: auto; display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 10px; box-sizing: border-box; cursor: pointer; border-radius: 10px; background: color-mix(in srgb, #3A1B08 16%, transparent); }
+    .nav-burger span { display: block; height: 2px; background: #3A1B08; border-radius: 2px; }
+    .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 0 8px; flex: 0 0 auto; }
+    .nav-toggle:checked ~ .nav-links { display: flex; }
+    .nav-links > a { padding: 12px 0; min-height: 44px; display: flex; align-items: center; font-size: 21px !important; }
+    .nav-links > a.btn { margin: 10px 0 0 0 !important; width: 100%; min-height: 50px; justify-content: center; box-sizing: border-box; }
+  }
+  a.nav-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 76px; min-width: 0; flex: 0 1 auto; padding: 0 clamp(10px, 1.6vw, 26px); box-sizing: border-box; border-radius: 5px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: cover; background-position: center; border: none; box-shadow: none; -webkit-mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); color: #F7E9CF; text-shadow: 0 1px 2px rgba(36,16,4,0.7); font-weight: 700; font-size: clamp(18.5px, 1.5vw, 22px); white-space: nowrap; text-decoration: none; }
+  .nav-links > a.nav-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 clamp(10px, 1.6vw, 26px); }
+  @media (min-width: 1181px) { .nav { flex-wrap: nowrap !important; } .nav-links { flex-wrap: nowrap; } }
+  @media (min-width: 1181px) and (max-width: 1480px) {
+    .nav { padding-left: 24px !important; padding-right: 24px !important; gap: 12px !important; }
+    a.nav-plate-home { margin-right: 4px; gap: 10px; }
+    a.nav-plate-home img { height: 72px !important; width: 72px !important; }
+    .nav-links > a.nav-plate, .nav-links > a.nav-plate[href^="limoni"], .nav-links > a.nav-plate[href^="chi-siamo"], .nav-links > a.nav-plate[href^="zafferano"] { padding-left: 12px !important; padding-right: 12px !important; font-size: 18px !important; }
+    .nav-links > a.btn { font-size: 17.5px !important; padding-left: 14px !important; padding-right: 14px !important; }
+  }
+  @media (min-width: 1181px) { .nav-links > a.nav-plate, .nav-links > a.nav-plate[href] { flex: 1 1 0 !important; min-width: 0 !important; padding-left: 8px !important; padding-right: 8px !important; margin-left: 0 !important; } .nav-links { margin-left: clamp(8px, 1.5vw, 24px); } }
+  a.nav-plate:hover { background-color: #C99A7B; color: #FFF3DC; }
+  a.nav-plate[aria-current="page"] { color: #FFF3DC; background-color: #8E5F3E; }
+  .nav-glyph { display: block; position: relative; flex: 0 0 auto; }
+  .nav-glyph i { position: absolute; display: block; }
+  .nav-glyph-lemon { width: 28px; height: 19px; background: linear-gradient(160deg, #FFE58A 0%, #FFD84D 45%, #F2B90E 100%); clip-path: path('M 0,9.5 C 1,3.5 6,0 14,0 C 22,0 27,3.5 28,9.5 C 27,15.5 22,19 14,19 C 6,19 1,15.5 0,9.5 Z'); }
+  .nav-glyph-sprout { width: 34px; height: 22px; }
+  .nav-glyph-sprout .st1 { left: 6px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
+  .nav-glyph-sprout .st2 { left: 12px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
+  .nav-glyph-sprout .st3 { left: 18px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
+  .nav-glyph-sprout .st4 { left: 24px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
+  .nav-glyph-sprout .mass { left: 1px; top: 0; width: 32px; height: 11px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: linear-gradient(#8FCC63, #4E8B3A); }
+  .nav-glyph-sprout .tuft-l { left: 5px; top: -2px; width: 9px; height: 7px; border-radius: 50%; background: #9AD46E; }
+  .nav-glyph-sprout .tuft-r { left: 19px; top: -1px; width: 8px; height: 6px; border-radius: 50%; background: #7FBF5A; }
+  .nav-glyph-sprout .tray { left: 2px; bottom: 0; width: 30px; height: 6px; border-radius: 1px 1px 3px 3px; background: linear-gradient(#8E5F3E, #5C3A22); }
+  .nav-glyph-crocus { width: 26px; height: 17px; }
+  .nav-glyph-crocus .pt { bottom: 0; width: 9px; height: 14px; border-radius: 50% 50% 42% 42%; background: #B983D8; }
+  .nav-glyph-crocus .pt-l { left: 0; transform: rotate(-24deg); }
+  .nav-glyph-crocus .pt-c { left: 8.5px; }
+  .nav-glyph-crocus .pt-r { right: 0; transform: rotate(24deg); }
+  .nav-glyph-crocus .st { top: 0; width: 2px; height: 7px; border-radius: 1px; background: #E2622A; }
+  .nav-glyph-crocus .st-l { left: 9px; transform: rotate(-26deg); }
+  .nav-glyph-crocus .st-c { left: 12.5px; }
+  .nav-glyph-crocus .st-r { left: 16px; transform: rotate(26deg); }
+  .nav-glyph-leaf { width: 28px; height: 14px; }
+  .nav-glyph-leaf .lf { top: 0; width: 15px; height: 10px; border-radius: 100% 0 100% 0; background: #7FBF5A; }
+  .nav-glyph-leaf .lf-l { left: 0; transform: rotate(-8deg); }
+  .nav-glyph-leaf .lf-r { right: 0; transform: rotate(172deg); background: #5F9E3E; }
+  .nav-glyph-lock { width: 16px; height: 18px; }
+  .nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }
+  a.nav-plate-home { flex-direction: row; justify-content: flex-start; gap: 13px; min-width: 0; margin-right: 16px; padding: 0 16px 0 0; height: auto; background: none; -webkit-mask-image: none; mask-image: none; }
+  a.nav-plate-home img { height: clamp(68px, 7.2vw, 108px); width: clamp(68px, 7.2vw, 108px); border-radius: 50%; display: block; flex: 0 0 auto; }
+  .nav-plate-bar { display: block; width: 26px; height: 3px; border-radius: 2px; }
+  @media (max-width: 1180px) {
+    .nav-links { gap: 8px !important; }
+    .nav-links > a.nav-plate:first-child { margin-left: 0; }
+    .nav-links > a.nav-plate { flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%; min-height: 52px; height: auto; flex: 0 0 auto; padding: 12px 16px !important; font-size: 21px !important; }
+    .nav-links > a.nav-plate .nav-plate-bar { width: 5px; height: 22px; margin-left: auto; }
+    .nav-links > a.nav-plate .nav-glyph { margin-left: auto; transform: scale(1.25); transform-origin: right center; }
+    .nav-glyph-lock { width: 16px; height: 18px; }
+  .nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }
+  a.nav-plate-home { margin-right: 0; }
+  }
+
+
+  nav.nav { flex-wrap: nowrap !important; align-items: center; position: relative; z-index: 40; }
+  .menu-btn { position: relative; margin-left: auto; flex: 0 0 auto; }
+  .menu-btn .nav-burger { display: flex !important; margin: 0 !important; flex-direction: column; justify-content: center; gap: 6px; width: 52px; height: 52px; padding: 13px; box-sizing: border-box; cursor: pointer; border-radius: 12px; background: #B98868 url('assets/targa-fascia.jpg') center / cover; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+  .menu-btn .nav-burger span { display: block; height: 2.5px; background: #3A1B08; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(2) { opacity: 0; }
+  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+  .menu-btn .nav-links { display: none !important; position: absolute; right: 0; top: 62px; width: min(300px, calc(100vw - 32px)); flex-direction: column; align-items: stretch; gap: 6px !important; padding: 10px !important; margin: 0 !important; box-sizing: border-box; border-radius: 14px; background: #7A5432; box-shadow: 0 16px 40px rgba(0,0,0,0.35); z-index: 60; }
+  .menu-btn .nav-toggle:checked ~ .nav-links { display: flex !important; }
+  .menu-btn .nav-links > a.nav-plate, .menu-btn .nav-links > a.nav-plate[href] { width: 100%; height: 64px !important; min-height: 64px; flex: 0 0 auto !important; flex-direction: row !important; justify-content: center !important; gap: 12px; font-size: 21px !important; padding: 0 16px !important; margin: 0 !important; }
+  .menu-btn .nav-links > a.nav-plate .nav-glyph { margin-left: 0 !important; transform: none !important; }
+  .menu-btn .nav-links > a.btn { width: 100%; height: auto !important; min-height: 52px; flex: 0 0 auto !important; justify-content: center; box-sizing: border-box; margin: 4px 0 0 !important; padding: 0 16px !important; }
+</style>
+</helmet>
+
+<nav class="nav" style="padding: 12px clamp(16px, 5vw, 72px); flex-wrap: wrap; gap: 10px 20px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: 100% 100%; background-repeat: no-repeat; background-position: center; border: 0">
+  <a class="nav-plate nav-plate-home" href="index.html" aria-label="Super Etna Food — torna alla home"><img src="assets/logo-round.png" alt="">Home</a>
+  <div class="menu-btn">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+  <label for="nav-toggle" class="nav-burger" aria-label="Apri il menù"><span></span><span></span><span></span></label>
+  <div class="nav-links">
+  <a class="nav-plate" href="limoni.html"><span>Limoni</span><span class="nav-glyph nav-glyph-lemon"></span></a>
+  <a class="nav-plate" href="microgreen.html"><span>Microgreen</span><span class="nav-glyph nav-glyph-sprout"><i class="st1"></i><i class="st2"></i><i class="st3"></i><i class="st4"></i><i class="mass"></i><i class="tuft-l"></i><i class="tuft-r"></i><i class="tray"></i></span></a>
+  <a class="nav-plate" href="zafferano.html"><span>Zafferano</span><span class="nav-glyph nav-glyph-crocus"><i class="pt pt-l"></i><i class="pt pt-c"></i><i class="pt pt-r"></i><i class="st st-l"></i><i class="st st-c"></i><i class="st st-r"></i></span></a>
+  <a class="nav-plate" href="chi-siamo.html"><span>Il Fondo</span><span class="nav-glyph nav-glyph-leaf"><i class="lf lf-l"></i><i class="lf lf-r"></i></span></a>
+  <a class="nav-plate" href="area-riservata.html"><span>Area riservata</span><span class="nav-glyph nav-glyph-lock"><i class="sh"></i><i class="bd"></i></span></a>
+  <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px; white-space: nowrap" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+  </div>
+  </div>
+</nav>
+
+<section style="background: #F5E11A; color: #1A1A1A; overflow: hidden">
+  <div style="max-width: 1200px; margin: 0 auto; padding: clamp(28px, 4vw, 52px) clamp(16px, 5vw, 72px) clamp(36px, 5vw, 60px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: clamp(28px, 4vw, 52px); align-items: center">
+    <div style="min-width: 0">
+      <p style="margin: 0; font-size: clamp(17px, 1.6vw, 20px); font-weight: 700">Il mese giallo di Super Etna Food</p>
+      <h1 style="font-weight: 500; font-size: clamp(60px, 9.4vw, 116px); line-height: 0.92; letter-spacing: -0.035em; margin: 12px 0 0">Yellow Month</h1>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px">
+        <span style="background: #1A1A1A; color: #F5E11A; font-family: var(--font-heading); font-size: clamp(30px, 3.6vw, 42px); line-height: 1; padding: 12px 18px 14px; border-radius: 12px; white-space: nowrap">Limoni a 1 € al kg</span>
+        <span style="font-size: 17px; line-height: 1.35; font-weight: 600">+ spedizione da 8,49 €<br>gratis a mano a Catania e Acireale</span>
+      </div>
+      <p style="font-size: clamp(18px, 1.7vw, 20px); line-height: 1.55; margin: 22px 0 0; max-width: 44ch">Dall’8 al 31 gennaio 2027. Raccolti a mano ad Acireale, ai piedi dell’Etna, con il calendario 2027 da stampare in regalo.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px">
+        <a href="{{ waInfo }}" target="_blank" rel="noopener" onClick="{{ contaInfo }}" class="btn" style="background: #1A1A1A; color: #ffffff; border-color: #1A1A1A; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; ">Ordina su WhatsApp</a>
+        <a href="#cassette" class="btn" style="background: transparent; color: #1A1A1A; border-color: #1A1A1A; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 24px; text-decoration: none; display: inline-flex; align-items: center">Scegli e paga con PayPal ↓</a>
+      </div>
+    </div>
+    <img src="assets/cassetta-limoni-raccolta-2.jpg" alt="Cassetta piena di limoni appena raccolti, vista dall’alto" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 52% 50%; border-radius: 22px; box-shadow: 0 18px 40px rgba(60,50,0,0.28)">
+  </div>
+</section>
+
+<section style="background: #1A1A1A; color: #ffffff">
+  <p style="max-width: 1200px; margin: 0 auto; padding: clamp(24px, 3.4vw, 40px) clamp(16px, 5vw, 72px); font-family: var(--font-heading); font-size: clamp(24px, 3.2vw, 38px); line-height: 1.2; text-wrap: balance">Gli altri hanno il Black Friday. <span style="color: #F5E11A">Noi abbiamo un mese intero, ed è giallo.</span></p>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
+  <section id="cassette" style="padding: clamp(44px, 7vw, 80px) 0 0; scroll-margin-top: 12px">
+    <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Scegli la cassetta</h2>
+    <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.6; max-width: 60ch; color: #3A3532">Il prezzo che vedi è quello che paghi, spedizione compresa. Paga subito con PayPal o carta, oppure ordina su WhatsApp.</p>
+    <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px">
+      <article style="background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,32,24,0.06), 0 6px 20px rgba(16,32,24,0.08); display: flex; flex-direction: column">
+        <div style="background: #F5E11A; color: #1A1A1A; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><h3 style="font-weight: 500; font-size: 36px; line-height: 1; margin: 0">4,5 kg</h3></div>
+        <div style="padding: 14px 24px 24px; display: flex; flex-direction: column; flex: 1">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 17px; line-height: 1.4; border-bottom: 1px solid #ECE6DC"><span>Limoni, 1 € al kg</span><span style="white-space: nowrap; font-weight: 600">4,50 €</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 17px; line-height: 1.4; border-bottom: 1px solid #ECE6DC"><span>Spedizione in tutta Italia</span><span style="white-space: nowrap; font-weight: 600">8,49 €</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0 4px"><strong style="font-size: 18px">Totale a casa tua</strong><strong style="font-family: var(--font-heading); font-weight: 500; font-size: 34px; line-height: 1; white-space: nowrap">12,99 €</strong></div>
+          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #4A4440">Per provarli.<br><strong>A Catania e Acireale te la porto io: 5 kg a 5 €.</strong></p>
+          <div style="margin-top: auto; display: grid; gap: 10px"><button type="button" onClick="{{ paga5 }}" style="background: #FFC439; color: #111111; border: 0; font-family: var(--font-body); font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; ">Paga con PayPal</button><a href="{{ wa5 }}" target="_blank" rel="noopener" onClick="{{ conta5 }}" class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; ">Ordina su WhatsApp</a></div>
+        </div>
+      </article>
+      <article style="background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,32,24,0.06), 0 6px 20px rgba(16,32,24,0.08); display: flex; flex-direction: column">
+        <div style="background: #F5E11A; color: #1A1A1A; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><h3 style="font-weight: 500; font-size: 36px; line-height: 1; margin: 0">9 kg</h3><span style="background: #1A1A1A; color: #F5E11A; font-size: 14px; font-weight: 700; border-radius: 999px; padding: 5px 12px; white-space: nowrap">Conviene di più</span></div>
+        <div style="padding: 14px 24px 24px; display: flex; flex-direction: column; flex: 1">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 17px; line-height: 1.4; border-bottom: 1px solid #ECE6DC"><span>Limoni, 1 € al kg</span><span style="white-space: nowrap; font-weight: 600">9,00 €</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 17px; line-height: 1.4; border-bottom: 1px solid #ECE6DC"><span>Spedizione in tutta Italia</span><span style="white-space: nowrap; font-weight: 600">10,59 €</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0 4px"><strong style="font-size: 18px">Totale a casa tua</strong><strong style="font-family: var(--font-heading); font-weight: 500; font-size: 34px; line-height: 1; white-space: nowrap">19,59 €</strong></div>
+          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #4A4440">Il doppio dei limoni con 6,60 € in più.<br><strong>A Catania e Acireale te la porto io: 10 kg a 10 €.</strong></p>
+          <div style="margin-top: auto; display: grid; gap: 10px"><button type="button" onClick="{{ paga10 }}" style="background: #FFC439; color: #111111; border: 0; font-family: var(--font-body); font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; ">Paga con PayPal</button><a href="{{ wa10 }}" target="_blank" rel="noopener" onClick="{{ conta10 }}" class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; ">Ordina su WhatsApp</a></div>
+        </div>
+      </article>
+    </div>
+    <sc-if value="{{ aperto }}" hint-placeholder-val="{{ false }}">
+    <div id="ordine" style="margin-top: 24px; background: #ffffff; border: 3px solid #FFC439; border-radius: 22px; padding: clamp(20px, 3.4vw, 36px); scroll-margin-top: 16px">
+      <sc-if value="{{ nonFatto }}" hint-placeholder-val="{{ true }}">
+      <h3 style="font-weight: 500; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; margin: 0">Il tuo ordine</h3>
+      <sc-if value="{{ modulo }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ invia }}" style="margin-top: 20px; display: grid; gap: 24px">
+        <div style="display: grid; gap: 12px">
+          <div role="group" aria-label="Quale cassetta" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ k5 }}" aria-pressed="{{ on5 }}" style="min-height: 50px; padding: 0 20px; border-radius: 999px; border: 2px solid #1A1A1A; background: {{ bg5 }}; color: {{ fg5 }}; font-family: var(--font-body); font-size: 17px; font-weight: 600; cursor: pointer">{{ et5 }}</button><button type="button" onClick="{{ k10 }}" aria-pressed="{{ on10 }}" style="min-height: 50px; padding: 0 20px; border-radius: 999px; border: 2px solid #1A1A1A; background: {{ bg10 }}; color: {{ fg10 }}; font-family: var(--font-body); font-size: 17px; font-weight: 600; cursor: pointer">{{ et10 }}</button></div>
+          <div role="group" aria-label="Dove ricevi i limoni" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ zIt }}" aria-pressed="{{ isItalia }}" style="min-height: 50px; padding: 0 20px; border-radius: 999px; border: 2px solid #1A1A1A; background: {{ bgIt }}; color: {{ fgIt }}; font-family: var(--font-body); font-size: 17px; font-weight: 600; cursor: pointer">Spedizione in tutta Italia</button><button type="button" onClick="{{ zCt }}" aria-pressed="{{ isCatania }}" style="min-height: 50px; padding: 0 20px; border-radius: 999px; border: 2px solid #1A1A1A; background: {{ bgCt }}; color: {{ fgCt }}; font-family: var(--font-body); font-size: 17px; font-weight: 600; cursor: pointer">A mano, Catania o Acireale</button></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 20px">
+          <label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; ">Nome e cognome<input name="nome" autocomplete="name" required="required" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label><label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; ">Mail, per il calendario<input name="email" type="email" autocomplete="email" required="required" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label><label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; ">Telefono<input name="telefono" type="tel" autocomplete="tel" required="required" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label>
+        </div>
+        <sc-if value="{{ isItalia }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 16px 20px">
+          <label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; grid-column: 1 / -1">Via e numero civico<input name="via" autocomplete="street-address" required="required" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label><label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; ">CAP<input name="cap" inputMode="numeric" autocomplete="postal-code" required="required" pattern="[0-9]{5}" maxLength="5" title="5 cifre" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label><label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; ">Città<input name="citta" autocomplete="address-level2" required="required" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label><label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; ">Provincia<input name="provincia" maxLength="2" placeholder="CT" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label><label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; grid-column: 1 / -1">Citofono o note (facoltativo)<input name="presso"  style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label>
+        </div>
+        </sc-if>
+        <sc-if value="{{ isCatania }}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 20px">
+          <label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0">Dove te li porto<select name="luogo" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"><option value="Catania">A Catania</option><option value="Acireale">Ad Acireale</option></select></label>
+          <label style="display: grid; gap: 7px; font-size: 17px; font-weight: 600; min-width: 0; align-content: start; ">Zona o orari (facoltativo)<input name="note"  style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; font-family: var(--font-body); font-size: 18px; border-radius: 12px; border: 1.5px solid #8FB08C; background: #ffffff; color: #1A1A1A"></label>
+        </div>
+        </sc-if>
+        <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Sito web<input name="sito" tabIndex="-1" autocomplete="off"></label></div>
+        <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.5; cursor: pointer"><input type="checkbox" name="privacy" required="required" style="margin-top: 3px; width: 20px; height: 20px; accent-color: #0D6E08; flex: none"><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>: uso i tuoi dati solo per l’ordine e la consegna.</span></label>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #ECE6DC; padding-top: 20px">
+          <span style="font-size: 18px">Totale <strong style="font-family: var(--font-heading); font-weight: 500; font-size: 34px; margin-left: 6px">{{ totale }}</strong></span>
+          <button type="submit" disabled="{{ invio }}" style="background: #FFC439; color: #111111; border: 0; font-family: var(--font-body); font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">{{ testoInvia }}</button>
+        </div>
+      </form>
+      </sc-if>
+      <sc-if value="{{ pagamento }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 16px; display: grid; gap: 18px; max-width: 520px">
+        <p style="margin: 0; font-size: 18px; line-height: 1.55">Cassetta da {{ kg }} kg, {{ come }}. Totale <strong>{{ totale }}</strong>.</p>
+        <sc-if value="{{ ppCarico }}" hint-placeholder-val="{{ true }}"><p role="status" style="margin: 0; font-size: 17px">Carico PayPal…</p></sc-if>
+        <div ref="{{ ppMonta }}" style="min-height: 50px"></div>
+        <sc-if value="{{ ppAttesa }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 17.5px; font-weight: 600; color: #0A4A06">Confermo il pagamento, un attimo…</p></sc-if>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A4440">Puoi pagare anche con carta, senza conto PayPal. I dati della carta non passano da questo sito.</p>
+        <button type="button" onClick="{{ torna }}" style="justify-self: start; min-height: 44px; padding: 0; border: 0; background: transparent; font-family: var(--font-body); font-size: 16.5px; font-weight: 600; color: #0A5806; text-decoration: underline; cursor: pointer">Cambia i dati</button>
+      </div>
+      </sc-if>
+      <sc-if value="{{ errore }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 18px 0 0; font-size: 17.5px; line-height: 1.5; font-weight: 600; color: #B3261E">{{ errore }}</p></sc-if>
+      </sc-if>
+      <sc-if value="{{ pagato }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: grid; gap: 16px; justify-items: start">
+        <h3 style="font-weight: 500; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; margin: 0">Grazie, limoni in arrivo!</h3>
+        <p style="margin: 0; font-size: 18px; line-height: 1.55">Il pagamento è confermato. Ti ho mandato tutto anche per mail.</p>
+        <a href="{{ calendario }}" target="_blank" rel="noopener" class="btn" style="background: #1A1A1A; color: #F5E11A; border-color: #1A1A1A; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center">Scarica il calendario 2027</a>
+        <sc-if value="{{ gioco }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 18px; line-height: 1.55"><strong>Sei tra i primi 20!</strong> <a href="{{ gioco }}" target="_blank" rel="noopener" style="font-weight: 700">Sblocca il gioco a squadre</a> dal telefono.</p></sc-if>
+      </div>
+      </sc-if>
+      <sc-if value="{{ verifica }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 18px; line-height: 1.55"><strong>PayPal sta controllando il pagamento.</strong> Non pagare di nuovo: appena è a posto ti scrivo e ti mando il calendario.</p></sc-if>
+    </div>
+    </sc-if>
+  </section>
+</div>
+
+<section style="margin-top: clamp(48px, 7vw, 84px); background: #0D6E08; color: #ffffff; overflow: hidden">
+  <div style="max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(16px, 5vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 60px); align-items: center">
+    <div style="min-width: 0">
+            <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: #ffffff">Il calendario 2027</h2>
+      <p style="margin: 16px 0 0; font-size: 18.5px; line-height: 1.6; max-width: 46ch">Un detto siciliano al mese, con la frutta e la verdura di stagione.</p>
+      <div style="margin-top: 26px; display: grid; gap: 24px; max-width: 520px">
+        <div style="border-top: 2px solid #F5E11A; padding-top: 16px">
+          <h3 style="font-weight: 500; font-size: 25px; line-height: 1.2; margin: 0; color: #F5E11A">Gratis per tutti: sul tuo calendario</h3>
+          <p style="margin: 8px 0 0; font-size: 17.5px; line-height: 1.55">Detti, stagioni e festività dentro Google Calendar, iPhone o Outlook.</p>
+          <a href="regali/superetnafood-2027.ics" download="SuperEtnaFood 2027.ics" onClick="{{ contaIcs }}" class="btn" style="margin-top: 14px; background: #F5E11A; color: #1A1A1A; border-color: #F5E11A; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center">Scarica per Calendar (.ics)</a>
+          <details style="margin-top: 12px; font-size: 17px; line-height: 1.55"><summary style="cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px">Come si importa</summary>
+            <p style="margin: 4px 0 0"><strong>Google Calendar:</strong> dal computer apri calendar.google.com, poi Impostazioni, Importa ed esporta. Scegli il file e premi Importa. Lo ritrovi anche sul telefono.</p>
+            <p style="margin: 8px 0 0"><strong>iPhone e Outlook:</strong> apri il file e conferma di aggiungere gli eventi.</p>
+          </details>
+        </div>
+        <div style="border-top: 2px solid rgba(255,255,255,0.45); padding-top: 16px">
+          <h3 style="font-weight: 500; font-size: 25px; line-height: 1.2; margin: 0; color: #ffffff">In regalo a chi acquista: da stampare</h3>
+          <p style="margin: 8px 0 0; font-size: 17.5px; line-height: 1.55">Il PDF con le 13 pagine illustrate, con qualsiasi cassetta. Il link arriva dopo l’acquisto.</p>
+        </div>
+      </div>
+    </div>
+    <div style="position: relative; width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 52 / 43">
+      <img src="assets/yellow-calendario-apr.webp" alt="Pagina di aprile del calendario" loading="lazy" style="position: absolute; right: 1%; top: 11%; width: 45%; border-radius: 4px; transform: rotate(7deg); box-shadow: 0 10px 26px rgba(0,0,0,0.3)">
+      <img src="assets/yellow-calendario-cop.webp" alt="Copertina del calendario 2027 SuperEtnaFood" loading="lazy" style="position: absolute; left: 1%; top: 11%; width: 45%; border-radius: 4px; transform: rotate(-7deg); box-shadow: 0 10px 26px rgba(0,0,0,0.3)">
+      <img src="assets/yellow-calendario-gen.webp" alt="Pagina di gennaio del calendario, con un detto siciliano sul limone" loading="lazy" style="position: absolute; left: 25%; top: 4%; width: 50%; border-radius: 4px; box-shadow: 0 14px 34px rgba(0,0,0,0.38)">
+    </div>
+  </div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
+  <section style="padding: clamp(48px, 7vw, 84px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 5vw, 60px); align-items: center">
+    <img src="assets/yellow-gioco.webp" alt="Schermata iniziale del gioco Battaglia di agrumi: un limone e un’arancia si sfidano" loading="lazy" style="display: block; width: min(100%, 290px); margin: 0 auto; border-radius: 34px; border: 9px solid #1A1A1A; box-sizing: border-box; box-shadow: 0 18px 40px rgba(0,0,0,0.25)">
+    <div style="min-width: 0">
+      <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Battaglia di agrumi</h2>
+      <p style="margin: 16px 0 0; font-size: 18.5px; line-height: 1.6; max-width: 46ch; color: #3A3532">Limoni contro arance: prendi la mira con il telefono e tira.</p>
+      <div style="margin-top: 26px; display: grid; gap: 24px; max-width: 520px">
+        <div style="border-top: 2px solid #0D6E08; padding-top: 16px">
+          <h3 style="font-weight: 500; font-size: 25px; line-height: 1.2; margin: 0; color: #0A5806">Gratis per tutti: gioca da solo</h3>
+          <p style="margin: 8px 0 0; font-size: 17.5px; line-height: 1.55; color: #3A3532">Resisti alle ondate o sfida il Capitano. Dal telefono o dal computer, senza registrarti.</p>
+          <a href="battaglia-solo/" target="_blank" rel="noopener" onClick="{{ contaSolo }}" class="btn" style="margin-top: 14px; background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center">Gioca adesso</a>
+        </div>
+        <div style="border-top: 2px solid #1A1A1A; padding-top: 16px">
+          <h3 style="font-weight: 500; font-size: 25px; line-height: 1.2; margin: 0">Ai primi 20 ordini: la versione completa</h3>
+          <p style="margin: 8px 0 0; font-size: 17.5px; line-height: 1.55; color: #3A3532">Un codice in anteprima per sfidare un amico o giocare a squadre, fino a 10 telefoni. Serve solo a te: gli altri entrano con il QR.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: clamp(48px, 7vw, 84px) 0 0">
+    <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Come funziona</h2>
+    <ol style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #F5E11A; color: #1A1A1A; font-weight: 700; font-size: 18px">1</span><strong style="font-size: 19px">Scegli la cassetta</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Spedita in tutta Italia, o consegnata a mano a Catania e Acireale.</span></li>
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #F5E11A; color: #1A1A1A; font-weight: 700; font-size: 18px">2</span><strong style="font-size: 19px">Paga come preferisci</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Subito con PayPal o carta. Oppure scrivimi su WhatsApp e ci accordiamo lì.</span></li>
+      <li style="background: #ffffff; border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start"><span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #F5E11A; color: #1A1A1A; font-weight: 700; font-size: 18px">3</span><strong style="font-size: 19px">Ricevi tutto</strong><span style="font-size: 17px; line-height: 1.55; color: #3A3532">Con PayPal il calendario arriva subito per mail, con il codice del gioco se sei tra i primi 20. Poi arrivano i limoni.</span></li>
+    </ol>
+  </section>
+
+  <section style="margin: clamp(48px, 7vw, 84px) 0 0; background: #F5E11A; color: #1A1A1A; border-radius: 26px; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px">
+    <div style="min-width: 0; flex: 1 1 360px">
+      <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Yellow Month finisce il 31 gennaio</h2>
+      <p style="margin: 10px 0 0; font-size: 18px; line-height: 1.55">Limoni a 1 € al kg, finché ce n’è sugli alberi. WhatsApp <a href="tel:+393515286188" style="color: #1A1A1A; font-weight: 700; white-space: nowrap">351 528 6188</a></p>
+    </div>
+    <a href="{{ waInfo }}" target="_blank" rel="noopener" onClick="{{ contaInfo }}" class="btn" style="background: #1A1A1A; color: #ffffff; border-color: #1A1A1A; font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; ">Ordina su WhatsApp</a>
+  </section>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
+  <footer style="padding: clamp(36px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">
+    <p style="margin: 0">Super Etna Food — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876</p>
+    <p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione. · <a href="privacy.html">Privacy</a></p>
+  </footer>
+</div>
+
+<aside id="privacy-banner" role="region" aria-label="Informativa privacy" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #0D6E08; color: #ffffff; padding: 16px clamp(16px, 5vw, 48px); box-shadow: 0 -6px 24px rgba(0,0,0,0.18)">
+  <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+    <p style="flex: 1 1 320px; font-size: 17px; line-height: 1.6; margin: 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Contiamo le visite in modo anonimo, senza cookie. Se accetti, usiamo anche Google Analytics per capire meglio quali pagine vengono lette. I dati non vengono diffusi né venduti. <a href="privacy.html" style="color: #F5E11A; text-decoration: underline">Informativa completa</a></p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap">
+      <button type="button" id="privacy-rifiuta" class="btn" style="background: transparent; color: #ffffff; border-color: color-mix(in srgb, #ffffff 60%, transparent); font-weight: 600; font-size: 17px; border-radius: 999px; white-space: nowrap; cursor: pointer">Solo essenziali</button>
+      <button type="button" id="privacy-accetta" class="btn" style="background: #F5E11A; color: #1A1A1A; border-color: #F5E11A; font-weight: 700; font-size: 17.5px; border-radius: 999px; white-space: nowrap; cursor: pointer">Accetta</button>
+    </div>
+  </div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  WA = '393515286188';
+  // Prezzi solo da mostrare: quelli che si pagano li decide Codice.gs (CASSETTE).
+  CASSETTE = { '4,5': { italia: '12,99 €', catania: '5,00 €', aMano: '5' }, '9': { italia: '19,59 €', catania: '10,00 €', aMano: '10' } };
+  state = { aperto: false, k: '9', zona: 'italia', passo: 'dati', invio: false, errore: '', ord: null, ppPronto: false, ppAttesa: false, fatto: null };
+  pronto(fn) { if (window.SEF) return fn(); const t = setInterval(() => { if (window.SEF) { clearInterval(t); fn(); } }, 100); setTimeout(() => clearInterval(t), 8000); }
+  segna(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} }
+  apri(k) {
+    const nuovo = this.state.fatto ? { fatto: null } : {};
+    this.setState(Object.assign(nuovo, { aperto: true, k, passo: 'dati', errore: '' })); this._ppEl = null;
+    this.segna('yellow-paypal-' + k.replace(',', '-') + 'kg', 'Yellow Month: PayPal ' + k + ' kg');
+    setTimeout(() => { const e = document.getElementById('ordine'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  }
+  manda(e) {
+    e.preventDefault(); if (this.state.invio) return;
+    const fd = new FormData(e.target), dati = { cassetta: this.state.k, zona: this.state.zona };
+    ['nome', 'email', 'telefono', 'via', 'cap', 'citta', 'provincia', 'presso', 'luogo', 'note', 'sito'].forEach(x => { dati[x] = String(fd.get(x) || '').trim(); });
+    this.setState({ invio: true, errore: '' });
+    const avanti = o => this.setState({ invio: false, ord: o, passo: 'paga', ppPronto: false });
+    this.pronto(() => {
+      if (window.SEF.demo) return setTimeout(() => avanti({ id: 'anteprima' }), 300);
+      window.SEF.chiama('cassOrdine', dati).then(avanti, err => this.setState({ invio: false, errore: (err && err.message) || 'Qualcosa non ha funzionato: riprova.' }));
+    });
+  }
+  ppMonta = el => {
+    if (!el || this._ppEl === el) return;
+    this._ppEl = el; const S = window.SEF, ord = this.state.ord; if (!S || !ord) return;
+    if (S.demo) { el.innerHTML = '<p style="margin:0;padding:14px 18px;border:2px dashed #B8860B;border-radius:14px;font-size:16px;line-height:1.5">Anteprima: qui compaiono i pulsanti veri di PayPal e della carta.</p>'; return this.setState({ ppPronto: true }); }
+    const niente = m => this.setState({ errore: m, ppPronto: true });
+    S.chiama('ppConfig').then(cfg => {
+      if (!cfg || !cfg.clientId) return niente('Il pagamento online non è attivo: ordina su WhatsApp al 351 528 6188.');
+      return S.caricaPayPal(cfg.clientId).then(paypal => {
+        if (this._ppEl !== el) return; el.innerHTML = '';
+        return paypal.Buttons({
+          style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'pay', height: 50 },
+          createOrder: () => { this._ppMsg = ''; this.setState({ errore: '' }); return S.chiama('cassCrea', { id: ord.id }).then(r => r.id, err => { this._ppMsg = err.message; throw err; }); },
+          onApprove: d => {
+            this.setState({ ppAttesa: true, errore: '' });
+            return S.chiama('cassCattura', { id: ord.id, ordine: d.orderID }).then(x => { this._ppEl = null; this.setState({ ppAttesa: false, fatto: x }); this.segna('yellow-pagato', 'Yellow Month: pagamento confermato'); }, err => this.setState({ ppAttesa: false, errore: err.message }));
+          },
+          onCancel: () => this.setState({ errore: 'Pagamento annullato: puoi riprovare quando vuoi.' }),
+          onError: () => this.setState({ ppAttesa: false, errore: this._ppMsg || this.state.errore || 'PayPal non ha completato il pagamento: riprova, oppure ordina su WhatsApp.' })
+        }).render(el).then(() => this.setState({ ppPronto: true }));
+      });
+    }).catch(err => niente((err && err.message) || 'Non riesco a caricare PayPal: ricarica la pagina.'));
+  };
+  vista() {
+    const s = this.state, it = s.zona === 'italia', p5 = s.k === '4,5', f = s.fatto, G = '#F5E11A', N = '#1A1A1A', B = '#ffffff';
+    return {
+      aperto: s.aperto, nonFatto: !f, modulo: s.passo === 'dati', pagamento: s.passo === 'paga', pagato: !!f && f.pagamento === 'pagato', verifica: !!f && f.pagamento !== 'pagato',
+      calendario: (f && f.calendario) || '', gioco: (f && f.gioco) || '',
+      paga5: () => this.apri('4,5'), paga10: () => this.apri('9'), k5: () => this.setState({ k: '4,5' }), k10: () => this.setState({ k: '9' }),
+      zIt: () => this.setState({ zona: 'italia' }), zCt: () => this.setState({ zona: 'catania' }), isItalia: it, isCatania: !it, on5: p5, on10: !p5,
+      bg5: p5 ? G : B, fg5: N, bg10: p5 ? B : G, fg10: N, bgIt: it ? G : B, fgIt: N, bgCt: it ? B : G, fgCt: N,
+      kg: it ? s.k : this.CASSETTE[s.k].aMano, et5: (it ? '4,5' : '5') + ' kg', et10: (it ? '9' : '10') + ' kg', come: it ? 'spedizione inclusa' : 'consegna a mano', totale: this.CASSETTE[s.k][s.zona], invia: e => this.manda(e), invio: s.invio, testoInvia: s.invio ? 'Un attimo…' : 'Continua con PayPal',
+      torna: () => { this._ppEl = null; this.setState({ passo: 'dati', errore: '' }); }, errore: s.errore, ppMonta: this.ppMonta, ppCarico: !s.ppPronto, ppAttesa: s.ppAttesa
+    };
+  }
+  renderVals() {
+    const link = t => 'https://wa.me/' + this.WA + '?text=' + encodeURIComponent(t);
+    const conta = (path, title) => () => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+    return Object.assign(this.vista(), {
+      waInfo: link('Ciao Antonio! Vorrei ordinare i limoni dello Yellow Month.\nCassetta piccola o grande: \nIndirizzo: '),
+      wa5: link('Ciao Antonio! Yellow Month: vorrei la cassetta piccola (4,5 kg spedita a 12,99 €, oppure 5 kg a mano a 5 €).\nIndirizzo: '),
+      wa10: link('Ciao Antonio! Yellow Month: vorrei la cassetta grande (9 kg spedita a 19,59 €, oppure 10 kg a mano a 10 €).\nIndirizzo: '),
+      conta5: conta('yellow-whatsapp-4-5kg', 'Yellow Month: WhatsApp 4,5 kg'),
+      conta10: conta('yellow-whatsapp-9kg', 'Yellow Month: WhatsApp 9 kg'),
+      contaIcs: conta('yellow-ics', 'Yellow Month: calendario .ics'),
+      contaSolo: conta('yellow-gioco-solo', 'Yellow Month: gioco da solo'),
+      contaInfo: conta('yellow-whatsapp', 'Yellow Month: WhatsApp generico')
+    });
+  }
+}
+</script>
+</body>
+</html>

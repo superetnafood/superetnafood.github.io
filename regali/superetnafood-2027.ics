@@ -1,0 +1,445 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SuperEtnaFood//Calendario 2027//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SuperEtnaFood 2027
+X-WR-TIMEZONE:Europe/Rome
+X-WR-CALDESC:Il calendario di stagione SuperEtnaFood: un detto siciliano al
+  mese\, frutta e verdura di stagione e festività.
+BEGIN:VEVENT
+UID:detto-2027-01@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Gennaio · «’A filicità si trova macari ’nta ’na fogghia di
+  limuni.»
+DESCRIPTION:«’A filicità si trova macari ’nta ’na fogghia di limuni
+ .»\nLa felicità si trova anche in una foglia di limone.\n\nFoto del mese
+ : https://drive.google.com/file/d/1Ufr-2Bug8kC-GCpcw6_SiBsgpkvaXgXh/view\n
+ \nDa SuperEtnaFood: limoni\, microgreen\nDalla serra: lattughe\, rucola\, 
+ spinaci\, ravanelli\, bietole\, prezzemolo\, cipollotti\nFrutta di stagion
+ e: arance\, mandarini\, clementine\, pompelmi\, kiwi\, mele\, pere\nVerdur
+ a di stagione: carciofi\, broccoli\, cavolfiori\, cavoli\, finocchi\, spin
+ aci\, bietole\, cicoria\, sedano\, porri\n\nSuperEtnaFood · Azienda agric
+ ola etnea\, Acireale\nwww.superetnafood.it · Instagram @superetnafood · 
+ Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1Ufr-2Bug8kC-GCpc
+ w6_SiBsgpkvaXgXh/view
+URL:https://drive.google.com/file/d/1Ufr-2Bug8kC-GCpcw6_SiBsgpkvaXgXh/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-02@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Febbraio · «Aranci aranci\, cu’ l’avi si li chianci.»
+DESCRIPTION:«Aranci aranci\, cu’ l’avi si li chianci.»\nArance arance
+ \, chi le ha se le piange: ognuno si tiene i propri guai.\n\nFoto del mese
+ : https://drive.google.com/file/d/1yEAYbjbgDaoox7juNgTw4OsevnVu5AC0/view\n
+ \nDa SuperEtnaFood: limoni\, microgreen\nDalla serra: lattughe\, rucola\, 
+ spinaci\, ravanelli\, bietole\, prezzemolo\, cipollotti\nFrutta di stagion
+ e: arance rosse\, mandarini\, pompelmi\, kiwi\, mele\, pere\nVerdura di st
+ agione: carciofi\, broccoli\, cavolfiori\, finocchi\, spinaci\, bietole\, 
+ cicoria\, lattuga\, porri\n\nSuperEtnaFood · Azienda agricola etnea\, Aci
+ reale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsApp
+  351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1yEAYbjbgDaoox7ju
+ NgTw4OsevnVu5AC0/view
+URL:https://drive.google.com/file/d/1yEAYbjbgDaoox7juNgTw4OsevnVu5AC0/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-03@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Marzo · «Quantu vali un corpu d’acqua ’nta marzu e aprili\, n
+ un vali un carru cu tutti i so’ aviri.»
+DESCRIPTION:«Quantu vali un corpu d’acqua ’nta marzu e aprili\, nun va
+ li un carru cu tutti i so’ aviri.»\nUna pioggia di marzo e aprile vale 
+ più di un carro carico di ricchezze.\n\nFoto del mese: https://drive.goog
+ le.com/file/d/19JM7fEQ1_1_KZFeelYOs1MSqbyOV3Cwb/view\n\nDa SuperEtnaFood: 
+ limoni\, microgreen\nDalla serra: lattughe\, rucola\, ravanelli\, bietole\
+ , piselli\, fave\, prime fragole\nFrutta di stagione: arance rosse\, kiwi\
+ , mele\, pere\nVerdura di stagione: carciofi\, asparagi selvatici\, fave\,
+  piselli\, finocchi\, spinaci\, lattuga\, cipollotti\n\nSuperEtnaFood · A
+ zienda agricola etnea\, Acireale\nwww.superetnafood.it · Instagram @super
+ etnafood · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/19JM7fEQ1_1_KZFee
+ lYOs1MSqbyOV3Cwb/view
+URL:https://drive.google.com/file/d/19JM7fEQ1_1_KZFeelYOs1MSqbyOV3Cwb/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-04@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Aprile · «Àrvulu chi d’aprili nun fa ciuri\, mancu nni fa ’n
+ tra l’àutri staciuni.»
+DESCRIPTION:«Àrvulu chi d’aprili nun fa ciuri\, mancu nni fa ’ntra l
+ ’àutri staciuni.»\nL’albero che ad aprile non fiorisce non fiorirà 
+ nemmeno nelle altre stagioni.\n\nFoto del mese: https://drive.google.com/f
+ ile/d/1PE8UOyum-psMUTXtLkORHmjDhxd61s1l/view\n\nDa SuperEtnaFood: limoni\,
+  microgreen\nDalla serra: fragole\, piselli\, fave\, lattughe\, ravanelli\
+ , primi zucchini e cetrioli\nFrutta di stagione: nespole\, fragole\, aranc
+ e\, mele\nVerdura di stagione: fave\, piselli\, asparagi\, carciofi\, latt
+ uga\, ravanelli\, cipollotti\, primi zucchini\n\nSuperEtnaFood · Azienda 
+ agricola etnea\, Acireale\nwww.superetnafood.it · Instagram @superetnafoo
+ d · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1PE8UOyum-psMUTXt
+ LkORHmjDhxd61s1l/view
+URL:https://drive.google.com/file/d/1PE8UOyum-psMUTXtLkORHmjDhxd61s1l/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-05@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Maggio · «Aprili fa lu ciuri e maju ci duna lu culuri.»
+DESCRIPTION:«Aprili fa lu ciuri e maju ci duna lu culuri.»\nAprile fa il 
+ fiore e maggio gli dà il colore.\n\nFoto del mese: https://drive.google.c
+ om/file/d/1VjMnHaOKY1hlAR6UUBC2ooV_sq4NEKQS/view\n\nDa SuperEtnaFood: limo
+ ni\, microgreen\nDalla serra: zucchine\, cetrioli\, fagiolini\, fragole\, 
+ primi pomodori\, basilico\nFrutta di stagione: fragole\, nespole\, ciliegi
+ e\, prime albicocche\nVerdura di stagione: fave\, piselli\, zucchine\, fag
+ iolini\, lattuga\, cetrioli\, carote\, cipolle\n\nSuperEtnaFood · Azienda
+  agricola etnea\, Acireale\nwww.superetnafood.it · Instagram @superetnafo
+ od · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1VjMnHaOKY1hlAR6U
+ UBC2ooV_sq4NEKQS/view
+URL:https://drive.google.com/file/d/1VjMnHaOKY1hlAR6UUBC2ooV_sq4NEKQS/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-06@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Giugno · «Cirasi e pruna\, chiàntanni una.»
+DESCRIPTION:«Cirasi e pruna\, chiàntanni una.»\nDi ciliegi e di susini\,
+  piantane almeno uno.\n\nFoto del mese: https://drive.google.com/file/d/1e
+ SUSTrnrCq_GAqnujeEE3-ipkUXVGeTF/view\n\nDa SuperEtnaFood: limoni\, microgr
+ een\nDalla serra: pomodori\, zucchine\, cetrioli\, melanzane\, peperoni\, 
+ fagiolini\, basilico\nFrutta di stagione: ciliegie\, albicocche\, pesche\,
+  susine\, gelsi\, meloni\, angurie\nVerdura di stagione: zucchine\, pomodo
+ ri\, melanzane\, peperoni\, fagiolini\, cetrioli\, lattuga\, basilico\n\nS
+ uperEtnaFood · Azienda agricola etnea\, Acireale\nwww.superetnafood.it ·
+  Instagram @superetnafood · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1eSUSTrnrCq_GAqnu
+ jeEE3-ipkUXVGeTF/view
+URL:https://drive.google.com/file/d/1eSUSTrnrCq_GAqnujeEE3-ipkUXVGeTF/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-07@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Luglio · «Lu suli di lugliu arrusbigghia puru li lucerti.»
+DESCRIPTION:«Lu suli di lugliu arrusbigghia puru li lucerti.»\nIl sole di
+  luglio sveglia persino le lucertole.\n\nFoto del mese: https://drive.goog
+ le.com/file/d/1Ea2XE3GiDBwbAQQQuINUWJiE0UbEArkX/view\n\nDa SuperEtnaFood: 
+ limoni\, microgreen\nDalla serra: pomodori\, melanzane\, peperoni\, cetrio
+ li\, fagiolini\, basilico\nFrutta di stagione: pesche\, albicocche\, susin
+ e\, angurie\, meloni\, fichi\, gelsi\nVerdura di stagione: pomodori\, mela
+ nzane\, peperoni\, zucchine\, fagiolini\, cetrioli\, basilico\n\nSuperEtna
+ Food · Azienda agricola etnea\, Acireale\nwww.superetnafood.it · Instagr
+ am @superetnafood · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1Ea2XE3GiDBwbAQQQ
+ uINUWJiE0UbEArkX/view
+URL:https://drive.google.com/file/d/1Ea2XE3GiDBwbAQQQuINUWJiE0UbEArkX/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-08@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Agosto · «Virdeddu d’austu\, limuni di gustu.»
+DESCRIPTION:«Virdeddu d’austu\, limuni di gustu.»\nVerdello d’agosto\
+ , limone di gusto.\n\nFoto del mese: https://drive.google.com/file/d/1mrZh
+ K5rTq2LMrDr8ky8n0cwltLZGkym-/view\n\nDa SuperEtnaFood: limoni verdelli\, m
+ icrogreen\nDalla serra: pomodori\, melanzane\, peperoni\, peperoncini\, ba
+ silico\nFrutta di stagione: fichi\, fichi d’India\, uva\, pesche\, melon
+ i\, angurie\, more\nVerdura di stagione: pomodori\, melanzane\, peperoni\,
+  zucchine\, fagiolini\, cetrioli\n\nSuperEtnaFood · Azienda agricola etne
+ a\, Acireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e W
+ hatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1mrZhK5rTq2LMrDr8
+ ky8n0cwltLZGkym-/view
+URL:https://drive.google.com/file/d/1mrZhK5rTq2LMrDr8ky8n0cwltLZGkym-/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-09@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Settembre · «Tempu di muntagna\, pìgghiti ’a zappa e va’ gua
+ dagna\; tempu di marina\, pìgghiti ’u saccu e va’ macina.»
+DESCRIPTION:«Tempu di muntagna\, pìgghiti ’a zappa e va’ guadagna\; t
+ empu di marina\, pìgghiti ’u saccu e va’ macina.»\nNuvole dalla mont
+ agna: prendi la zappa e vai a lavorare\, non pioverà. Nuvole dal mare: pr
+ endi il sacco e vai a macinare\, pioverà.\n\nFoto del mese: https://drive
+ .google.com/file/d/1YPtkDQnrVGgJBrUw6nCrY_5uLUaaExOq/view\n\nDa SuperEtnaF
+ ood: limoni\, microgreen\nDalla serra: pomodori\, melanzane\, peperoni\, p
+ eperoncini\, fagiolini\, basilico\nFrutta di stagione: uva\, fichi d’Ind
+ ia\, fichi\, melograni\, pere\, mele\, susine\nVerdura di stagione: pomodo
+ ri\, melanzane\, peperoni\, zucchine\, zucca\, fagiolini\n\nSuperEtnaFood 
+ · Azienda agricola etnea\, Acireale\nwww.superetnafood.it · Instagram @s
+ uperetnafood · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1YPtkDQnrVGgJBrUw
+ 6nCrY_5uLUaaExOq/view
+URL:https://drive.google.com/file/d/1YPtkDQnrVGgJBrUw6nCrY_5uLUaaExOq/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-10@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Ottobre · «’U vinu bonu fa ’u sangu beddu.»
+DESCRIPTION:«’U vinu bonu fa ’u sangu beddu.»\nIl vino buono fa buon 
+ sangue.\n\nFoto del mese: https://drive.google.com/file/d/17W-Pf1tPInBDTon
+ YFHoJFQdX4-EbDoxC/view\n\nDa SuperEtnaFood: limoni\, zafferano (raccolta)\
+ , microgreen\nDalla serra: pomodori tardivi\, peperoni\, lattughe\, rucola
+ \, ravanelli\, spinaci\nFrutta di stagione: uva\, melograni\, cachi\, cast
+ agne\, fichi d’India\, mele\, pere\nVerdura di stagione: zucca\, broccol
+ i\, cavolfiori\, finocchi\, spinaci\, bietole\, cicoria\n\nSuperEtnaFood 
+ · Azienda agricola etnea\, Acireale\nwww.superetnafood.it · Instagram @s
+ uperetnafood · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/17W-Pf1tPInBDTonY
+ FHoJFQdX4-EbDoxC/view
+URL:https://drive.google.com/file/d/17W-Pf1tPInBDTonYFHoJFQdX4-EbDoxC/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-11@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Novembre · «Semu cchiù di trecentu frati\, semu tutti carcirati:
+  si nni vuliti vìdiri\, nni livati ’u cappeddu e nni viditi.»
+DESCRIPTION:«Semu cchiù di trecentu frati\, semu tutti carcirati: si nni 
+ vuliti vìdiri\, nni livati ’u cappeddu e nni viditi.»\nSiamo più di t
+ recento fratelli\, tutti carcerati: se volete vederci\, toglieteci il capp
+ ello. Indovinello siciliano: è il melograno\, ’u granatu.\n\nFoto del m
+ ese: https://drive.google.com/file/d/1Bqx_ziR8Z5DhTgCvFavyhv8MselUAbDJ/vie
+ w\n\nDa SuperEtnaFood: limoni\, zafferano (raccolta)\, microgreen\nDalla s
+ erra: lattughe\, rucola\, spinaci\, ravanelli\, bietole\, ultimi pomodori\
+ nFrutta di stagione: arance\, mandarini\, clementine\, cachi\, kiwi\, cast
+ agne\, melograni\nVerdura di stagione: broccoli\, cavolfiori\, cavoli\, fi
+ nocchi\, carciofi\, zucca\, spinaci\, cicoria\n\nSuperEtnaFood · Azienda 
+ agricola etnea\, Acireale\nwww.superetnafood.it · Instagram @superetnafoo
+ d · Tel. e WhatsApp 351 528 6188
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1Bqx_ziR8Z5DhTgCv
+ Favyhv8MselUAbDJ/view
+URL:https://drive.google.com/file/d/1Bqx_ziR8Z5DhTgCvFavyhv8MselUAbDJ/view
+END:VEVENT
+BEGIN:VEVENT
+UID:detto-2027-12@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Dicembre · «Dicembri ’mbacuccatu\, raccoltu assicuratu.»
+DESCRIPTION:«Dicembri ’mbacuccatu\, raccoltu assicuratu.»\nDicembre inc
+ appucciato di nuvole\, raccolto assicurato.\n\nFoto del mese: https://driv
+ e.google.com/file/d/1PIYfiSBJXkQVcScvGl3ZDTJH5Qwp7wUP/view\n\nDa SuperEtna
+ Food: limoni\, microgreen\nDalla serra: lattughe\, rucola\, spinaci\, rava
+ nelli\, bietole\, prezzemolo\, cipollotti\nFrutta di stagione: arance\, ma
+ ndarini\, clementine\, kiwi\, cachi\, mele\, pere\nVerdura di stagione: ca
+ rciofi\, broccoli\, cavolfiori\, cavoli\, finocchi\, spinaci\, cicoria\, s
+ edano\, porri\n\nSuperEtnaFood · Azienda agricola etnea\, Acireale\nwww.s
+ uperetnafood.it · Instagram @superetnafood · Tel. e WhatsApp 351 528 618
+ 8
+CATEGORIES:Detto del mese
+TRANSP:TRANSPARENT
+ATTACH;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1PIYfiSBJXkQVcScv
+ Gl3ZDTJH5Qwp7wUP/view
+URL:https://drive.google.com/file/d/1PIYfiSBJXkQVcScvGl3ZDTJH5Qwp7wUP/view
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0101@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Capodanno
+DESCRIPTION:Capodanno 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Aci
+ reale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsApp
+  351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0106@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Epifania
+DESCRIPTION:Epifania 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Acir
+ eale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsApp 
+ 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0328@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Pasqua
+DESCRIPTION:Pasqua 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Acirea
+ le\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsApp 35
+ 1 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0329@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Pasquetta
+DESCRIPTION:Pasquetta 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Aci
+ reale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsApp
+  351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0425@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Liberazione
+DESCRIPTION:Liberazione 2027\n\nSuperEtnaFood · Azienda agricola etnea\, A
+ cireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsA
+ pp 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0501@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Festa del Lavoro
+DESCRIPTION:Festa del Lavoro 2027\n\nSuperEtnaFood · Azienda agricola etne
+ a\, Acireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e W
+ hatsApp 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0602@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:Festa della Repubblica
+DESCRIPTION:Festa della Repubblica 2027\n\nSuperEtnaFood · Azienda agricol
+ a etnea\, Acireale\nwww.superetnafood.it · Instagram @superetnafood · Te
+ l. e WhatsApp 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-0815@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Ferragosto
+DESCRIPTION:Ferragosto 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Ac
+ ireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsAp
+ p 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-1004@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:San Francesco
+DESCRIPTION:San Francesco 2027\n\nSuperEtnaFood · Azienda agricola etnea\,
+  Acireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e What
+ sApp 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-1101@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Ognissanti
+DESCRIPTION:Ognissanti 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Ac
+ ireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsAp
+ p 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-1111@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:San Martino
+DESCRIPTION:San Martino 2027\n\nSuperEtnaFood · Azienda agricola etnea\, A
+ cireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsA
+ pp 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-1208@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:Immacolata
+DESCRIPTION:Immacolata 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Ac
+ ireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsAp
+ p 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-1225@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Natale
+DESCRIPTION:Natale 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Acirea
+ le\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsApp 35
+ 1 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:festa-2027-1226@superetnafood.it
+DTSTAMP:20261228T174447Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:S. Stefano
+DESCRIPTION:S. Stefano 2027\n\nSuperEtnaFood · Azienda agricola etnea\, Ac
+ ireale\nwww.superetnafood.it · Instagram @superetnafood · Tel. e WhatsAp
+ p 351 528 6188
+CATEGORIES:Festività
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
