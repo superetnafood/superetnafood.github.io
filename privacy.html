@@ -111,25 +111,7 @@
   .menu-btn .nav-links > a.btn { width: 100%; height: auto !important; min-height: 52px; flex: 0 0 auto !important; justify-content: center; box-sizing: border-box; margin: 4px 0 0 !important; padding: 0 16px !important; }
 </style>
 <script data-goatcounter="https://superetnafood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-(function () {
-  var KEY = 'sef-consenso-2';
-  function init() {
-    var box = document.getElementById('stato-consenso');
-    if (!box) return;
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    box.textContent = saved === 'si' ? 'Attualmente hai accettato Google Analytics e il pixel di Meta.' : saved === 'no' ? 'Attualmente hai scelto solo i cookie essenziali: Google Analytics e il pixel di Meta sono disattivati.' : 'Non hai ancora espresso una scelta su Google Analytics e sul pixel di Meta.';
-    var btn = document.getElementById('revoca-consenso');
-    if (btn) btn.addEventListener('click', function () {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      location.reload();
-    });
-  }
-  var t = setInterval(function () { if (document.getElementById('stato-consenso')) { clearInterval(t); init(); } }, 200);
-  setTimeout(function () { clearInterval(t); }, 8000);
-})();
-</script>
+<script src="consenso.js"></script>
 </helmet>
 
 <nav class="nav" style="padding: 12px clamp(16px, 5vw, 72px); flex-wrap: wrap; gap: 10px 20px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: 100% 100%; background-repeat: no-repeat; background-position: center; border: 0">
@@ -181,7 +163,7 @@
 
   <h2 style="font-weight: 600; font-size: 24px; line-height: 1.2; margin: 44px 0 0">7. Chi tratta i dati per nostro conto</h2>
   <p style="font-size: 18px; line-height: 1.7; margin: 12px 0 0">I tuoi dati <strong>non vengono venduti, ceduti né diffusi</strong>, a parte la targhetta sull'albero. Li trattano il titolare e questi fornitori, nominati responsabili del trattamento o titolari autonomi secondo le rispettive condizioni:</p>
-  <ul style="font-size: 18px; line-height: 1.7; margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px"><li><strong>Google Ireland Ltd.</strong>: Google Drive, Fogli Google e Apps Script, dove sono conservati i dati di ordini e adozioni e le foto; Gmail per le comunicazioni.</li><li><strong>GoatCounter</strong>: conteggio anonimo delle visite, senza cookie.</li><li><strong>Google Ireland Ltd.</strong>: Google Analytics, solo con il tuo consenso.</li><li><strong>Meta Platforms Ireland Ltd.</strong>: pixel di Meta per misurare le inserzioni su Facebook e Instagram, solo con il tuo consenso.</li><li><strong>WhatsApp Ireland Ltd. (Meta)</strong>, titolare autonomo per i messaggi che ci mandi.</li><li><strong>Corrieri e servizi di spedizione</strong>, a cui comunichiamo nome, indirizzo e telefono solo per consegnarti i limoni.</li><li><strong>PayPal (Europe) S.à r.l. et Cie, S.C.A.</strong>, titolare autonomo per i dati del pagamento, anche quando paghi con carta senza un conto PayPal: i dati della carta li riceve solo PayPal, non noi.</li><li><strong>GitHub Inc.</strong>: per l'hosting delle pagine del sito e del videogioco.</li><li><strong>Commercialista o CAA</strong>, per gli adempimenti fiscali.</li><li>Le autorità, se ce lo chiede la legge.</li></ul>
+  <ul style="font-size: 18px; line-height: 1.7; margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px"><li><strong>Google Ireland Ltd.</strong>: Google Drive, Fogli Google e Apps Script, dove sono conservati i dati di ordini e adozioni e le foto; Gmail per le comunicazioni.</li><li><strong>iubenda s.r.l.</strong>: banner dei cookie e registro delle scelte sul consenso.</li><li><strong>GoatCounter</strong>: conteggio anonimo delle visite, senza cookie.</li><li><strong>Google Ireland Ltd.</strong>: Google Analytics, solo con il tuo consenso.</li><li><strong>Meta Platforms Ireland Ltd.</strong>: pixel di Meta per misurare le inserzioni su Facebook e Instagram, solo con il tuo consenso.</li><li><strong>WhatsApp Ireland Ltd. (Meta)</strong>, titolare autonomo per i messaggi che ci mandi.</li><li><strong>Corrieri e servizi di spedizione</strong>, a cui comunichiamo nome, indirizzo e telefono solo per consegnarti i limoni.</li><li><strong>PayPal (Europe) S.à r.l. et Cie, S.C.A.</strong>, titolare autonomo per i dati del pagamento, anche quando paghi con carta senza un conto PayPal: i dati della carta li riceve solo PayPal, non noi.</li><li><strong>GitHub Inc.</strong>: per l'hosting delle pagine del sito e del videogioco.</li><li><strong>Commercialista o CAA</strong>, per gli adempimenti fiscali.</li><li>Le autorità, se ce lo chiede la legge.</li></ul>
 
   <h2 style="font-weight: 600; font-size: 24px; line-height: 1.2; margin: 44px 0 0">8. Trasferimenti fuori dall'Unione europea</h2>
   <p style="font-size: 18px; line-height: 1.7; margin: 12px 0 0">Alcuni fornitori (Google, Meta, GitHub) possono trattare dati fuori dall'Unione europea, in particolare negli Stati Uniti. Il trasferimento avviene sulla base del Data Privacy Framework UE-USA, a cui questi fornitori aderiscono, oppure delle clausole contrattuali standard approvate dalla Commissione europea.</p>
@@ -191,8 +173,8 @@
 
   <h2 style="font-weight: 600; font-size: 24px; line-height: 1.2; margin: 44px 0 0">10. Cookie e memoria del browser</h2>
   <p style="font-size: 18px; line-height: 1.7; margin: 12px 0 0">Se non accetti dal banner, il sito non usa cookie pubblicitari né di profilazione e salva nel tuo browser solo questi dati tecnici:</p>
-  <ul style="font-size: 18px; line-height: 1.7; margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px"><li>la tua scelta su Google Analytics e sul pixel di Meta (memoria locale del browser, finché non la cambi);</li><li>l'accesso all'area riservata, finché non chiudi la scheda o premi Esci (memoria di sessione);</li><li>i progressi del videogioco, salvati solo sul tuo dispositivo (memoria locale del browser). Solo i punteggi di chi entra come adottante arrivano a noi, per la classifica: vedi il punto 5. I progressi li cancelli svuotando i dati del sito dal browser.</li></ul>
-  <p style="font-size: 18px; line-height: 1.7; margin: 16px 0 0">Il conteggio delle visite (GoatCounter) non usa cookie. Google Analytics viene caricato solo dopo il tuo consenso e salva un identificativo per non contare due volte la stessa visita. Il pixel di Meta, presente nella pagina delle adozioni, viene caricato solo dopo il tuo consenso e può salvare cookie pubblicitari (per esempio _fbp). Quando apri il pagamento, PayPal può usare i propri cookie per farti pagare in sicurezza.</p>
+  <ul style="font-size: 18px; line-height: 1.7; margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px"><li>la tua scelta sui cookie (cookie tecnico di iubenda, che ne conserva anche la prova);</li><li>l'accesso all'area riservata, finché non chiudi la scheda o premi Esci (memoria di sessione);</li><li>i progressi del videogioco, salvati solo sul tuo dispositivo (memoria locale del browser). Solo i punteggi di chi entra come adottante arrivano a noi, per la classifica: vedi il punto 5. I progressi li cancelli svuotando i dati del sito dal browser.</li></ul>
+  <p style="font-size: 18px; line-height: 1.7; margin: 16px 0 0">Il conteggio delle visite (GoatCounter) non usa cookie. Google Analytics viene caricato solo dopo il tuo consenso e salva un identificativo per non contare due volte la stessa visita. Il pixel di Meta, presente nella pagina delle adozioni, viene caricato solo dopo il tuo consenso e può salvare cookie pubblicitari (per esempio _fbp). Quando apri il pagamento, PayPal può usare i propri cookie per farti pagare in sicurezza. L'elenco dei cookie è nella <a href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">cookie policy</a>.</p>
 
   <h2 style="font-weight: 600; font-size: 24px; line-height: 1.2; margin: 44px 0 0">11. Sicurezza</h2>
   <p style="font-size: 18px; line-height: 1.7; margin: 12px 0 0">L'area riservata è protetta da password personali. Gli archivi sono accessibili solo al titolare, e le foto sono raggiungibili solo tramite il loro collegamento diretto, che non pubblichiamo. Conserva la tua password con cura e non condividerla. Se pensi che qualcuno l'abbia scoperta, scrivici e te ne diamo una nuova.</p>
@@ -207,8 +189,8 @@
   <h2 style="font-weight: 600; font-size: 24px; line-height: 1.2; margin: 44px 0 0">14. Modifiche</h2>
   <p style="font-size: 18px; line-height: 1.7; margin: 12px 0 0">Se cambiamo il modo in cui trattiamo i dati aggiorniamo questa pagina e la data in alto. Ai titolari di un'adozione segnaliamo le modifiche importanti via email o WhatsApp.</p>
   <div style="margin: 36px 0 0; padding: 22px 24px; background: color-mix(in srgb, var(--color-text) 4%, var(--color-bg)); border-radius: 14px">
-    <p id="stato-consenso" style="font-size: 17px; line-height: 1.6; margin: 0; font-weight: 600">Non hai ancora espresso una scelta su Google Analytics e sul pixel di Meta.</p>
-    <button type="button" id="revoca-consenso" class="btn btn-secondary" style="margin-top: 16px; font-size: 17.5px; border-radius: 999px; cursor: pointer">Cambia la mia scelta</button>
+    <p style="font-size: 17px; line-height: 1.6; margin: 0; font-weight: 600">Puoi cambiare o revocare quando vuoi la tua scelta su Google Analytics e sul pixel di Meta.</p>
+    <button type="button" class="preferenze-cookie btn btn-secondary" style="margin-top: 16px; font-size: 17.5px; border-radius: 999px; cursor: pointer">Cambia la mia scelta</button>
   </div>
 
   <footer style="padding: clamp(40px, 6vw, 72px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">

@@ -15,7 +15,6 @@
 <script data-goatcounter="https://superetnafood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
-  var KEY = 'sef-consenso-2';
   function loadAnalytics() {
     if (window.__gaLoaded) return;
     window.__gaLoaded = true;
@@ -28,30 +27,11 @@
     gtag('js', new Date());
     gtag('config', 'G-VLG2FVLNDM', { anonymize_ip: true });
   }
-  function hide(b) { b.style.display = 'none'; }
-  function init() {
-    var b = document.getElementById('privacy-banner');
-    if (!b) return;
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved === 'si') { hide(b); loadAnalytics(); return; }
-    if (saved === 'no') { hide(b); return; }
-    b.style.display = 'block';
-    var ok = document.getElementById('privacy-accetta');
-    var no = document.getElementById('privacy-rifiuta');
-    if (ok) ok.addEventListener('click', function () {
-      try { localStorage.setItem(KEY, 'si'); } catch (e) {}
-      hide(b); loadAnalytics();
-    });
-    if (no) no.addEventListener('click', function () {
-      try { localStorage.setItem(KEY, 'no'); } catch (e) {}
-      hide(b);
-    });
-  }
-  var t = setInterval(function () { if (document.getElementById('privacy-banner')) { clearInterval(t); init(); } }, 200);
-  setTimeout(function () { clearInterval(t); }, 8000);
+  window.SEFconsenso = { misura: loadAnalytics };
+  if (window.SEFapplicaConsenso) window.SEFapplicaConsenso();
 })();
 </script>
+<script src="consenso.js"></script>
 
 <link rel="stylesheet" href="fonts/caratteri.css">
 <style>
@@ -285,19 +265,10 @@
 
   <footer style="padding: clamp(36px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">
     <p style="margin: 0">Super Etna Food — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876</p>
-    <p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione. · <a href="privacy.html">Privacy</a></p>
+    <p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione. · <a href="privacy.html">Privacy</a> · <a href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">Cookie policy</a> · <a href="#" class="preferenze-cookie">Preferenze cookie</a></p>
   </footer>
 </div>
 
-<aside id="privacy-banner" role="region" aria-label="Informativa privacy" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #0D6E08; color: #ffffff; padding: 16px clamp(16px, 5vw, 48px); box-shadow: 0 -6px 24px rgba(0,0,0,0.18)">
-  <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
-    <p style="flex: 1 1 320px; font-size: 17px; line-height: 1.6; margin: 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Contiamo le visite in modo anonimo, senza cookie. Se accetti, usiamo anche Google Analytics, per capire quali pagine vengono lette, e il pixel di Meta, per misurare le nostre inserzioni su Facebook e Instagram. <a href="privacy.html" style="color: #F5E11A; text-decoration: underline">Informativa completa</a></p>
-    <div style="display: flex; gap: 10px; flex-wrap: wrap">
-      <button type="button" id="privacy-rifiuta" class="btn" style="background: transparent; color: #ffffff; border-color: color-mix(in srgb, #ffffff 60%, transparent); font-weight: 600; font-size: 17px; border-radius: 999px; white-space: nowrap; cursor: pointer">Solo essenziali</button>
-      <button type="button" id="privacy-accetta" class="btn" style="background: #F5E11A; color: #1A1A1A; border-color: #F5E11A; font-weight: 700; font-size: 17.5px; border-radius: 999px; white-space: nowrap; cursor: pointer">Accetta</button>
-    </div>
-  </div>
-</aside>
 </x-dc>
 </body>
 </html>
