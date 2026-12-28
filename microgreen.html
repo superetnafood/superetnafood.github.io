@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<title>Microgreen — Super Etna Food</title>
+<title>Microgreen a chiamata — Super Etna Food</title>
+<meta name="description" content="Dieci varietà di microgreen ad Acireale: si semina quando ordini, si taglia il giorno del ritiro. Vaschette per casa e vassoi vivi per le cucine.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Microgreen a chiamata — Super Etna Food">
+<meta property="og:description" content="Dieci varietà di microgreen ad Acireale: si semina quando ordini, si taglia il giorno del ritiro. Vaschette per casa e vassoi vivi per le cucine.">
+<meta property="og:image" content="https://www.superetnafood.it/assets/microgreen-vassoi-serra.jpg">
+<meta property="og:url" content="https://www.superetnafood.it/microgreen.html">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="ds/styles.css">
-<script src="ds/ds-bundle.js"></script>
-<script src="image-slot.js"></script>
 <script data-goatcounter="https://superetnafood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
@@ -32,309 +35,29 @@
 })();
 </script>
 <script src="consenso.js"></script>
-
 <link rel="stylesheet" href="fonts/caratteri.css">
-<style>
-  :root { --font-heading: 'Young Serif', Georgia, serif; --font-body: 'Instrument Sans', system-ui, sans-serif; font-synthesis-weight: none; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: var(--font-body); font-size: 17px; text-wrap: pretty; overflow-x: hidden; }
-  h1, h2, h3, blockquote, th, .nav-brand { font-family: var(--font-heading); }
-  .nav, .btn, .table td, .tag { font-family: var(--font-body); }
-  a { color: #0A5806; }
-  a:hover { color: #0D6E08; }
-  img { max-width: 100%; height: auto; }
-  :focus-visible { outline: 2px solid #E8A838; outline-offset: 2px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "kicker photo" "text photo"; align-items: center; column-gap: clamp(24px, 4vw, 48px); }
-  .hero-kicker { grid-area: kicker; align-self: end; }
-  .hero-text { grid-area: text; }
-  .hero-photo { grid-area: photo; }
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; grid-template-areas: "kicker" "photo" "text"; row-gap: 20px; }
-    .hero-kicker { align-self: auto; }
-    .proposte-grid { grid-template-columns: 1fr !important; }
-    .proposte-grid > div:last-child { grid-column: 1 !important; }
-    .varieta-list .varieta-row:first-child { display: none; }
-    .varieta-list .varieta-row { grid-template-columns: 1fr !important; gap: 4px !important; padding: 16px 0 !important; }
-    .varieta-list .varieta-row > span[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: color-mix(in srgb, var(--color-text) 90%, transparent); }
-  }
-
-  image-slot, image-slot * { touch-action: pan-y !important; }
-  @media (pointer: coarse) { image-slot { pointer-events: none !important; } }
-  .nav-toggle { display: none; }
-  .nav-burger { display: none; }
-  .nav-links { display: flex; align-items: center; flex-wrap: nowrap; gap: clamp(5px, 0.8vw, 10px); flex: 1 1 auto; min-width: 0; }
-  .nav-links > a.nav-plate:first-child { margin-left: auto; }
-  .nav-links > a.nav-plate[href^="zafferano"] { padding-left: clamp(6px, 1.05vw, 17px); padding-right: clamp(6px, 1.05vw, 17px); }
-  .nav-links > a.nav-plate[href^="limoni"] { padding-left: clamp(14px, 2.3vw, 40px); padding-right: clamp(14px, 2.3vw, 40px); }
-  .nav-links > a.nav-plate[href^="chi-siamo"] { padding-left: clamp(14px, 2.3vw, 40px); padding-right: clamp(14px, 2.3vw, 40px); }
-  .nav-links > a.btn { margin-left: auto; flex: 0 1 auto; height: 76px; padding-left: clamp(14px, 1.8vw, 28px); padding-right: clamp(14px, 1.8vw, 28px); white-space: nowrap; box-sizing: border-box; align-items: center; }
-  .nav { padding-left: max(clamp(16px, 5vw, 72px), calc((100% - 1280px) / 2 + clamp(16px, 5vw, 72px))) !important; padding-right: max(clamp(16px, 5vw, 72px), calc((100% - 1280px) / 2 + clamp(16px, 5vw, 72px))) !important; }
-  @media (max-width: 1180px) {
-    .nav { padding: 10px clamp(16px, 5vw, 72px) !important; align-items: center; }
-    .nav-brand img { height: 46px !important; }
-    .nav-burger { margin-left: auto; display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 10px; box-sizing: border-box; cursor: pointer; border-radius: 10px; background: color-mix(in srgb, #3A1B08 16%, transparent); }
-    .nav-burger span { display: block; height: 2px; background: #3A1B08; border-radius: 2px; }
-    .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 0 8px; flex: 0 0 auto; }
-    .nav-toggle:checked ~ .nav-links { display: flex; }
-    .nav-links > a { padding: 12px 0; min-height: 44px; display: flex; align-items: center; font-size: 21px !important; }
-    .nav-links > a.btn { margin: 10px 0 0 0 !important; width: 100%; min-height: 50px; justify-content: center; box-sizing: border-box; }
-  }
-  a.nav-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 76px; min-width: 0; flex: 0 1 auto; padding: 0 clamp(10px, 1.6vw, 26px); box-sizing: border-box; border-radius: 5px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: cover; background-position: center; border: none; box-shadow: none; -webkit-mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); color: #F7E9CF; text-shadow: 0 1px 2px rgba(36,16,4,0.7); font-weight: 700; font-size: clamp(18.5px, 1.5vw, 22px); white-space: nowrap; text-decoration: none; }
-  .nav-links > a.nav-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 clamp(10px, 1.6vw, 26px); }
-  @media (min-width: 1181px) { .nav { flex-wrap: nowrap !important; } .nav-links { flex-wrap: nowrap; } }
-  @media (min-width: 1181px) and (max-width: 1480px) {
-    .nav { padding-left: 24px !important; padding-right: 24px !important; gap: 12px !important; }
-    a.nav-plate-home { margin-right: 4px; gap: 10px; }
-    a.nav-plate-home img { height: 72px !important; width: 72px !important; }
-    .nav-links > a.nav-plate, .nav-links > a.nav-plate[href^="limoni"], .nav-links > a.nav-plate[href^="chi-siamo"], .nav-links > a.nav-plate[href^="zafferano"] { padding-left: 12px !important; padding-right: 12px !important; font-size: 18px !important; }
-    .nav-links > a.btn { font-size: 17.5px !important; padding-left: 14px !important; padding-right: 14px !important; }
-  }
-  @media (min-width: 1181px) { .nav-links > a.nav-plate, .nav-links > a.nav-plate[href] { flex: 1 1 0 !important; min-width: 0 !important; padding-left: 8px !important; padding-right: 8px !important; margin-left: 0 !important; } .nav-links { margin-left: clamp(8px, 1.5vw, 24px); } }
-  a.nav-plate:hover { background-color: #C99A7B; color: #FFF3DC; }
-  a.nav-plate[aria-current="page"] { color: #FFF3DC; background-color: #8E5F3E; }
-  .nav-glyph { display: block; position: relative; flex: 0 0 auto; }
-  .nav-glyph i { position: absolute; display: block; }
-  .nav-glyph-lemon { width: 28px; height: 19px; background: linear-gradient(160deg, #FFE58A 0%, #FFD84D 45%, #F2B90E 100%); clip-path: path('M 0,9.5 C 1,3.5 6,0 14,0 C 22,0 27,3.5 28,9.5 C 27,15.5 22,19 14,19 C 6,19 1,15.5 0,9.5 Z'); }
-  .nav-glyph-sprout { width: 34px; height: 22px; }
-  .nav-glyph-sprout .st1 { left: 6px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
-  .nav-glyph-sprout .st2 { left: 12px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
-  .nav-glyph-sprout .st3 { left: 18px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
-  .nav-glyph-sprout .st4 { left: 24px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
-  .nav-glyph-sprout .mass { left: 1px; top: 0; width: 32px; height: 11px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: linear-gradient(#8FCC63, #4E8B3A); }
-  .nav-glyph-sprout .tuft-l { left: 5px; top: -2px; width: 9px; height: 7px; border-radius: 50%; background: #9AD46E; }
-  .nav-glyph-sprout .tuft-r { left: 19px; top: -1px; width: 8px; height: 6px; border-radius: 50%; background: #7FBF5A; }
-  .nav-glyph-sprout .tray { left: 2px; bottom: 0; width: 30px; height: 6px; border-radius: 1px 1px 3px 3px; background: linear-gradient(#8E5F3E, #5C3A22); }
-  .nav-glyph-crocus { width: 26px; height: 17px; }
-  .nav-glyph-crocus .pt { bottom: 0; width: 9px; height: 14px; border-radius: 50% 50% 42% 42%; background: #B983D8; }
-  .nav-glyph-crocus .pt-l { left: 0; transform: rotate(-24deg); }
-  .nav-glyph-crocus .pt-c { left: 8.5px; }
-  .nav-glyph-crocus .pt-r { right: 0; transform: rotate(24deg); }
-  .nav-glyph-crocus .st { top: 0; width: 2px; height: 7px; border-radius: 1px; background: #E2622A; }
-  .nav-glyph-crocus .st-l { left: 9px; transform: rotate(-26deg); }
-  .nav-glyph-crocus .st-c { left: 12.5px; }
-  .nav-glyph-crocus .st-r { left: 16px; transform: rotate(26deg); }
-  .nav-glyph-leaf { width: 28px; height: 14px; }
-  .nav-glyph-leaf .lf { top: 0; width: 15px; height: 10px; border-radius: 100% 0 100% 0; background: #7FBF5A; }
-  .nav-glyph-leaf .lf-l { left: 0; transform: rotate(-8deg); }
-  .nav-glyph-leaf .lf-r { right: 0; transform: rotate(172deg); background: #5F9E3E; }
-  .nav-glyph-lock { width: 16px; height: 18px; }
-  .nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
-  .nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }
-  a.nav-plate-home { flex-direction: row; justify-content: flex-start; gap: 13px; min-width: 0; margin-right: 16px; padding: 0 16px 0 0; height: auto; background: none; -webkit-mask-image: none; mask-image: none; }
-  a.nav-plate-home img { height: clamp(68px, 7.2vw, 108px); width: clamp(68px, 7.2vw, 108px); border-radius: 50%; display: block; flex: 0 0 auto; }
-  .nav-plate-bar { display: block; width: 26px; height: 3px; border-radius: 2px; }
-  @media (max-width: 1180px) {
-    .nav-links { gap: 8px !important; }
-    .nav-links > a.nav-plate:first-child { margin-left: 0; }
-    .nav-links > a.nav-plate { flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%; min-height: 52px; height: auto; flex: 0 0 auto; padding: 12px 16px !important; font-size: 21px !important; }
-    .nav-links > a.nav-plate .nav-plate-bar { width: 5px; height: 22px; margin-left: auto; }
-    .nav-links > a.nav-plate .nav-glyph { margin-left: auto; transform: scale(1.25); transform-origin: right center; }
-    .nav-glyph-lock { width: 16px; height: 18px; }
-  .nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
-  .nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }
-  a.nav-plate-home { margin-right: 0; }
-  }
-
-
-  nav.nav { flex-wrap: nowrap !important; align-items: center; position: relative; z-index: 40; }
-  .menu-btn { position: relative; margin-left: auto; flex: 0 0 auto; }
-  .menu-btn .nav-burger { display: flex !important; margin: 0 !important; flex-direction: column; justify-content: center; gap: 6px; width: 52px; height: 52px; padding: 13px; box-sizing: border-box; cursor: pointer; border-radius: 12px; background: #B98868 url('assets/targa-fascia.jpg') center / cover; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
-  .menu-btn .nav-burger span { display: block; height: 2.5px; background: #3A1B08; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
-  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
-  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(2) { opacity: 0; }
-  .menu-btn .nav-toggle:checked + .nav-burger span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
-  .menu-btn .nav-links { display: none !important; position: absolute; right: 0; top: 62px; width: min(300px, calc(100vw - 32px)); flex-direction: column; align-items: stretch; gap: 6px !important; padding: 10px !important; margin: 0 !important; box-sizing: border-box; border-radius: 14px; background: #7A5432; box-shadow: 0 16px 40px rgba(0,0,0,0.35); z-index: 60; }
-  .menu-btn .nav-toggle:checked ~ .nav-links { display: flex !important; }
-  .menu-btn .nav-links > a.nav-plate, .menu-btn .nav-links > a.nav-plate[href] { width: 100%; height: 64px !important; min-height: 64px; flex: 0 0 auto !important; flex-direction: row !important; justify-content: center !important; gap: 12px; font-size: 21px !important; padding: 0 16px !important; margin: 0 !important; }
-  .menu-btn .nav-links > a.nav-plate .nav-glyph { margin-left: 0 !important; transform: none !important; }
-  .menu-btn .nav-links > a.btn { width: 100%; height: auto !important; min-height: 52px; flex: 0 0 auto !important; justify-content: center; box-sizing: border-box; margin: 4px 0 0 !important; padding: 0 16px !important; }
-</style>
+<link rel="stylesheet" href="stile.css">
 </helmet>
-
-<nav class="nav" style="padding: 12px clamp(16px, 5vw, 72px); flex-wrap: wrap; gap: 10px 20px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: 100% 100%; background-repeat: no-repeat; background-position: center; border: 0">
-  <a class="nav-plate nav-plate-home" href="index.html" aria-label="Super Etna Food — torna alla home"><img src="assets/logo-round.png" alt="">Home</a>
-  <div class="menu-btn">
-  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
-  <label for="nav-toggle" class="nav-burger" aria-label="Apri il menù"><span></span><span></span><span></span></label>
-  <div class="nav-links">
-  <a class="nav-plate" href="limoni.html"><span>Limoni</span><span class="nav-glyph nav-glyph-lemon"></span></a>
-  <a class="nav-plate" href="microgreen.html" aria-current="page"><span>Microgreen</span><span class="nav-glyph nav-glyph-sprout"><i class="st1"></i><i class="st2"></i><i class="st3"></i><i class="st4"></i><i class="mass"></i><i class="tuft-l"></i><i class="tuft-r"></i><i class="tray"></i></span></a>
-  <a class="nav-plate" href="zafferano.html"><span>Zafferano</span><span class="nav-glyph nav-glyph-crocus"><i class="pt pt-l"></i><i class="pt pt-c"></i><i class="pt pt-r"></i><i class="st st-l"></i><i class="st st-c"></i><i class="st st-r"></i></span></a>
-  <a class="nav-plate" href="chi-siamo.html"><span>Il Fondo</span><span class="nav-glyph nav-glyph-leaf"><i class="lf lf-l"></i><i class="lf lf-r"></i></span></a>
-  <a class="nav-plate" href="area-riservata.html"><span>Area riservata</span><span class="nav-glyph nav-glyph-lock"><i class="sh"></i><i class="bd"></i></span></a>
-  <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px; white-space: nowrap" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
-  </div>
-  </div>
-</nav>
-
-<section style="background: #0D6E08">
-  <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
-    <div class="hero-grid" style="padding: clamp(14px, 2vw, 24px) 0 clamp(36px, 6vw, 64px)">
-      <span class="hero-kicker" style="display: block; font-size: 15.5px; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 95%, transparent); margin-bottom: 16px">Semina a chiamata · Acireale</span>
-      <div class="hero-text" style="min-width: 0">
-        <h1 style="font-weight: 500; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.06; letter-spacing: -0.02em; margin: 0; color: #ffffff">Microgreen che arrivano in cucina il giorno del taglio</h1>
-        <p style="font-size: clamp(18px, 1.6vw, 19px); line-height: 1.65; margin: 20px 0 0; max-width: 42ch; color: color-mix(in srgb, #ffffff 95%, transparent)">Si semina quando ordini, si taglia quando passi. In mezzo solo acqua di falda e luce.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px 36px; margin-top: 30px">
-          <div>
-            <span style="display: block; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 95%, transparent); margin-bottom: 6px">Semi</span>
-            <p style="font-family: var(--font-heading); font-weight: 500; font-size: 20px; line-height: 1.3; margin: 0; color: #ffffff">Biologici, non conciati</p>
-          </div>
-          <div>
-            <span style="display: block; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 95%, transparent); margin-bottom: 6px">Substrato</span>
-            <p style="font-family: var(--font-heading); font-weight: 500; font-size: 20px; line-height: 1.3; margin: 0; color: #ffffff">Fibra di cocco o compost</p>
-          </div>
-          <div>
-            <span style="display: block; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 95%, transparent); margin-bottom: 6px">Acqua</span>
-            <p style="font-family: var(--font-heading); font-weight: 500; font-size: 20px; line-height: 1.3; margin: 0; color: #ffffff">Pozzo sotto la lava</p>
-          </div>
-        </div>
-        <div style="display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap">
-          <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
-          <a class="btn" style="background: #E8A838; color: #33230A; border-color: #E8A838; font-weight: 600; font-size: 18px; border-radius: 999px" href="#formati">I formati</a>
-        </div>
-      </div>
-      <figure class="hero-photo" style="margin: 0; min-width: 0">
-        <div style="height: clamp(280px, 42vw, 480px); border-radius: 18px; overflow: hidden"><image-slot id="mg-hero" shape="rect" fit="cover" src="assets/microgreen-vassoio.jpg" role="img" aria-label="Vassoi di microgreen pronti al taglio" placeholder="Foto dei vassoi in serra" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <figcaption style="font-family: var(--font-heading); font-style: italic; font-size: 19px; line-height: 1.5; color: color-mix(in srgb, #ffffff 95%, transparent); margin-top: 14px">Vassoi a due giorni dal taglio.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
-
-  <section id="varieta" style="padding: clamp(44px, 7vw, 80px) 0 0">
-    <h2 style="font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 24px">Le varietà, dove metterle</h2>
-    <div class="varieta-list" style="display: flex; flex-direction: column; border-top: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent)">
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent)">
-        <span style="font-size: 15.5px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Varietà</span>
-        <span style="font-size: 15.5px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Sapore</span>
-        <span style="font-size: 15.5px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent)">In cucina</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Ravanello Red Rubin</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Piccante, asciutto</span><span data-label="In cucina" style="font-size: 17.5px">Sul crudo di pesce, sui crostini, dove serve una punta pungente.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Rucola Matisse</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Amarognolo</span><span data-label="In cucina" style="font-size: 17.5px">Carpacci, insalate, sulla pizza appena uscita dal forno.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Girasole Ukko</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Dolce, croccante</span><span data-label="In cucina" style="font-size: 17.5px">Nel panino e nelle insalate: dà mordente più che sapore.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Pisello Viridios</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Dolce</span><span data-label="In cucina" style="font-size: 17.5px">Con limone e avocado, su seppie e polpo in bianco, o in purea sotto la carne.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Coriandolo Split Giano</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Agrumato, insistente</span><span data-label="In cucina" style="font-size: 17.5px">Ceviche, zuppe orientali, pesce crudo.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Nasturzio Woodland</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Pepato</span><span data-label="In cucina" style="font-size: 17.5px">Nei cocktail e sulle zuppe, quando il piatto va chiuso con qualcosa.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Pak Choi Panda</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Appena amaro</span><span data-label="In cucina" style="font-size: 17.5px">Base del ramen; buono anche saltato in padella un minuto.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Purciddana (portulaca)</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Acidulo, carnoso</span><span data-label="In cucina" style="font-size: 17.5px">L'insalata d'agosto con pomodoro, cetriolo e cipolla; o le cime in pastella.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent)">
-        <span style="font-family: var(--font-heading); font-size: 19px">Cavolo rapa Rosso Bacco</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Dolce, terroso</span><span data-label="In cucina" style="font-size: 17.5px">A crudo con olio buono, o due minuti in padella.</span>
-      </div>
-      <div class="varieta-row" style="display: grid; grid-template-columns: 1.4fr 1fr 2.2fr; gap: 16px; padding: 16px 0">
-        <span style="font-family: var(--font-heading); font-size: 19px">Senape rossa</span><span data-label="Sapore" style="font-size: 17.5px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Piccante</span><span data-label="In cucina" style="font-size: 17.5px">Su primi, secondi e panini, al posto della senape del barattolo.</span>
-      </div>
-    </div>
-    <p style="font-size: 19px; line-height: 1.7; margin: 20px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Alcune varietà seguono la stagione: chiedimi in chat se sono disponibili.</p>
-  </section>
-
-  <section id="formati" style="padding: clamp(44px, 7vw, 80px) 0 0">
-    <figure style="margin: 0 0 32px">
-      <div style="aspect-ratio: 21 / 9; border-radius: 18px; overflow: hidden"><image-slot id="mg-vassoi-serra" shape="rect" fit="cover" src="assets/microgreen-vassoi-serra.jpg" role="img" aria-label="Vassoi di microgreen in coltivazione, ravanello rosso fra due file di verde" placeholder="I vassoi in coltivazione" style="display: block; width: 100%; height: 100%"></image-slot></div>
-      <figcaption style="font-family: var(--font-heading); font-style: italic; font-size: 20px; line-height: 1.5; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-top: 14px">Vassoi in coltivazione: ogni fila è una semina diversa.</figcaption>
-    </figure>
-    <h2 style="font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px">I formati</h2>
-    <p style="font-size: 19px; line-height: 1.7; margin: 0 0 24px; color: color-mix(in srgb, var(--color-text) 90%, transparent)">La vaschetta piccola per casa, i formati grandi e il vassoio vivo per le cucine. Nasturzio, calendula, basilico nero e senape nera stanno in una fascia a parte.</p>
-    <div style="overflow-x: auto">
-      <table class="table" style="font-size: 18px; min-width: 620px">
-        <thead>
-          <tr><th style="width: 26%">Per chi</th><th style="width: 30%">Formato</th><th>Come funziona</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Privati e mercato</td><td style="font-family: var(--font-heading); font-size: 20px">Vaschetta 40 g</td><td>La misura di casa: basta per due o tre piatti, si tiene in frigo pochi giorni.</td></tr>
-          <tr><td>Ristorazione</td><td style="font-family: var(--font-heading); font-size: 20px">100 g</td><td>Per chi usa i microgreen su un piatto fisso del menù.</td></tr>
-          <tr><td>Ristorazione</td><td style="font-family: var(--font-heading); font-size: 20px">250 g</td><td>Servizio pieno, o più varietà nello stesso ordine.</td></tr>
-          <tr><td>Cucine</td><td style="font-family: var(--font-heading); font-size: 20px">Vassoio vivo 30×60</td><td>Intero e non tagliato: si taglia in cucina, giorno per giorno.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size: 19px; line-height: 1.7; margin: 18px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)"></p>
-  </section>
-
-  <section style="padding: clamp(44px, 7vw, 80px) 0 0">
-    <h2 style="font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Fiori commestibili ed erbe</h2>
-    <p style="font-size: 19px; line-height: 1.7; margin: 16px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)"></p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(20px, 3vw, 32px); margin-top: 28px">
-      <figure style="margin: 0">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="mg-fiori-portulaca" shape="rect" fit="cover" src="assets/portulaca-fiori.jpg" role="img" aria-label="Vaschetta di fiori di portulaca gialli, rosa e aranciati" placeholder="Fiori di portulaca" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <figcaption style="font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-top: 8px">Fiori di purciddana, tre colori nella stessa vaschetta.</figcaption>
-      </figure>
-      <figure style="margin: 0">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="mg-portulaca-basilico" shape="rect" fit="cover" src="assets/portulaca-basilico.jpg" role="img" aria-label="Fiori di portulaca fucsia e basilico rosso in fiore" placeholder="Portulaca e basilico rosso" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <figcaption style="font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-top: 8px">Purciddana fucsia e basilico rosso in fiore.</figcaption>
-      </figure>
-      <figure style="margin: 0">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="mg-basilico-calendula" shape="rect" fit="cover" src="assets/basilico-calendula.jpg" role="img" aria-label="Basilico rosso, calendula e germogli di portulaca in vaschetta" placeholder="Basilico rosso e calendula" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <figcaption style="font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-top: 8px">Basilico rosso, calendula e cime di purciddana.</figcaption>
-      </figure>
-      <figure style="margin: 0">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="mg-erbe" shape="rect" fit="cover" src="assets/erbe-aromatiche.jpg" role="img" aria-label="Erba cipollina, aneto, timo, menta, rosmarino e acetosa" placeholder="Erbe aromatiche" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <figcaption style="font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-top: 8px">Erba cipollina, aneto, timo, menta, rosmarino, acetosa.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section style="padding: clamp(40px, 6vw, 72px) 0 0">
-    <h2 style="font-weight: 500; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 28px">Tre proposte, sempre le stesse</h2>
-    <div class="proposte-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: color-mix(in srgb, var(--color-text) 14%, transparent); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md)">
-      <div style="background: var(--color-bg); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="width: 40px; height: 40px; border-radius: 50%; background: #F5E11A; color: #1A1A1A; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 700; font-size: 17px">1</span>
-        <h3 style="font-weight: 600; font-size: 21px; line-height: 1.3; margin: 6px 0 0">Box degustazione</h3>
-        <p style="font-size: 17px; line-height: 1.55; margin: 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Cinque varietà da 40 g in un ordine solo, per capire cosa tenere in cucina.</p>
-      </div>
-      <div style="background: var(--color-bg); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="width: 40px; height: 40px; border-radius: 50%; background: #F5E11A; color: #1A1A1A; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 700; font-size: 17px">2</span>
-        <h3 style="font-weight: 600; font-size: 21px; line-height: 1.3; margin: 6px 0 0">Consegna ricorrente</h3>
-        <p style="font-size: 17px; line-height: 1.55; margin: 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Ordine settimanale con impegno mensile: condizioni dedicate e semina sul tuo menù.</p>
-      </div>
-      <div style="background: var(--color-bg); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="width: 40px; height: 40px; border-radius: 50%; background: #F5E11A; color: #1A1A1A; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 700; font-size: 17px">3</span>
-        <h3 style="font-weight: 600; font-size: 21px; line-height: 1.3; margin: 6px 0 0">Prima vaschetta in prova</h3>
-        <p style="font-size: 17px; line-height: 1.55; margin: 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Solo per la ristorazione: al primo contatto lascio in cucina un campione da 40 g. Si assaggia, poi si decide.</p>
-      </div>
-      <div style="background: color-mix(in srgb, var(--color-text) 4%, var(--color-bg)); padding: 20px 24px; grid-column: 1 / -1">
-        <p style="font-size: 17px; line-height: 1.7; margin: 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Niente 3×2 e niente svendite: preferisco condizioni chiare e sempre le stesse, concordate in chat.</p>
-      </div>
-    </div>
-  </section>
-
-  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px clamp(28px, 5vw, 72px); padding: clamp(44px, 7vw, 80px) 0 0">
-    <div>
-      <h2 style="font-weight: 500; font-size: 26px; line-height: 1.2; margin: 0">Come si ordina</h2>
-      <p style="font-size: 18px; line-height: 1.7; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent); max-width: 46ch">Dimmi varietà e quantità: ti rispondo con giorno del taglio e condizioni.</p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px">
-        <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
-      </div>
-    </div>
-    <div>
-      <h2 style="font-weight: 500; font-size: 26px; line-height: 1.2; margin: 0">Per le cucine</h2>
-      <p style="font-size: 18px; line-height: 1.7; margin: 14px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent); max-width: 46ch">Con qualche settimana di anticipo la semina segue il tuo menù: quello che chiedi, cresce per te.</p>
-    </div>
-  </section>
-
-  <footer style="padding: clamp(36px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">
-    <p style="margin: 0">Super Etna Food — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876</p>
-    <p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione. · <a href="privacy.html">Privacy</a> · <a href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">Cookie policy</a> · <a href="#" class="preferenze-cookie">Preferenze cookie</a></p>
-  </footer>
-</div>
-
+<section class="apre"><img class="foto" fetchpriority="high" src="assets/home-microgreen-serra.webp" alt="Vassoi di microgreen in coltivazione, ravanello rosso fra due file di verde" style="object-position: 50% 40%">
+<svg class="roccia" aria-hidden="true" viewBox="0 0 1280 150" preserveAspectRatio="none"><path d="M0 70 L22 48 L61 41 L88 58 L132 64 L151 36 L196 24 L223 30 L240 55 L292 61 L338 47 L371 52 L402 82 L455 86 L489 63 L531 60 L566 88 L623 94 L661 71 L702 66 L744 90 L795 84 L823 55 L868 50 L902 72 L951 70 L979 38 L1012 29 L1046 58 L1094 66 L1131 42 L1172 38 L1205 62 L1246 56 L1280 36 L1280 150 L0 150Z" fill="#232327"></path><path d="M0 102 L38 84 L74 70 L109 76 L141 99 L187 92 L214 62 L251 60 L279 93 L334 97 L376 80 L419 84 L447 114 L512 110 L545 93 L588 98 L621 119 L684 116 L713 98 L761 101 L797 118 L846 110 L879 86 L921 88 L957 107 L1003 100 L1034 68 L1071 66 L1102 97 L1158 98 L1191 75 L1231 78 L1280 97 L1280 150 L0 150Z" fill="#0F0F11"></path></svg>
+<header class="testata ">
+<a href="index.html" class="marchio"><img src="assets/logo-round.webp" alt="" width="68" height="68">Super Etna Food</a>
+<input type="checkbox" id="apri-menu" class="apri-in" aria-label="Apri o chiudi il menu"><label for="apri-menu" class="apri"></label>
+<nav aria-label="Pagine del sito"><a href="limoni.html">Limoni</a><a href="microgreen.html" aria-current="page">Microgreen</a><a href="zafferano.html">Zafferano</a><a href="chi-siamo.html">Il fondo</a><a href="adotta.html">Adotta</a><a href="area-riservata.html">Area riservata</a></nav>
+</header>
+<div class="detto"><h1>Microgreen che arrivano in cucina il giorno del taglio</h1><p>Si semina quando ordini, si taglia quando passi. In mezzo solo acqua di falda e luce.</p></div></section>
+<section class="fascia nero sotto-pietra fatti"><dl><div><dt>Semi</dt><dd>Biologici, non conciati</dd></div><div><dt>Substrato</dt><dd>Fibra di cocco o compost</dd></div><div><dt>Acqua</dt><dd>Pozzo sotto la lava</dd></div></dl><div class="azioni"><a class="bot " href="https://wa.me/393515286188?text=Ciao%20Antonio%21%20Vorrei%20ordinare%20i%20microgreen.%0AVariet%C3%A0%3A%20%0AQuantit%C3%A0%3A%20" target="_blank" rel="noopener">Scrivimi su WhatsApp</a><a class="bot b" href="#formati">I formati</a></div></section>
+<section id="varieta" class="fascia verde"><h2>Le varietà, dove metterle</h2><ul class="varieta"><li><b>Ravanello Red Rubin</b><i>Piccante, asciutto</i><span>Sul crudo di pesce, sui crostini, dove serve una punta pungente.</span></li><li><b>Rucola Matisse</b><i>Amarognolo</i><span>Carpacci, insalate, sulla pizza appena uscita dal forno.</span></li><li><b>Girasole Ukko</b><i>Dolce, croccante</i><span>Nel panino e nelle insalate: dà mordente più che sapore.</span></li><li><b>Pisello Viridios</b><i>Dolce</i><span>Con limone e avocado, su seppie e polpo in bianco, o in purea sotto la carne.</span></li><li><b>Coriandolo Split Giano</b><i>Agrumato, insistente</i><span>Ceviche, zuppe orientali, pesce crudo.</span></li><li><b>Nasturzio Woodland</b><i>Pepato</i><span>Nei cocktail e sulle zuppe, quando il piatto va chiuso con qualcosa.</span></li><li><b>Pak Choi Panda</b><i>Appena amaro</i><span>Base del ramen; buono anche saltato in padella un minuto.</span></li><li><b>Purciddana (portulaca)</b><i>Acidulo, carnoso</i><span>L’insalata d’agosto con pomodoro, cetriolo e cipolla; o le cime in pastella.</span></li><li><b>Cavolo rapa Rosso Bacco</b><i>Dolce, terroso</i><span>A crudo con olio buono, o due minuti in padella.</span></li><li><b>Senape rossa</b><i>Piccante</i><span>Su primi, secondi e panini, al posto della senape del barattolo.</span></li></ul><p style="margin-top: 24px; font-weight: 600">Alcune varietà seguono la stagione: chiedimi in chat se sono disponibili.</p></section>
+<section id="formati" class="fascia"><div class="due"><div><h2>I formati</h2><p class="intro">La vaschetta piccola per casa, i formati grandi e il vassoio vivo per le cucine. Nasturzio, calendula, basilico nero e senape nera stanno in una fascia a parte.</p></div><img loading="lazy" src="assets/home-ravanello.webp" alt="Microgreen di ravanello con i gambi rossi" style="max-height: 420px"></div>
+<div class="griglia"><div class="casella chiara"><span class="quando">Privati e mercato</span><h3>Vaschetta 40 g</h3><p>La misura di casa: basta per due o tre piatti, si tiene in frigo pochi giorni.</p></div><div class="casella chiara"><span class="quando">Ristorazione</span><h3>100 g</h3><p>Per chi usa i microgreen su un piatto fisso del menù.</p></div><div class="casella chiara"><span class="quando">Ristorazione</span><h3>250 g</h3><p>Servizio pieno, o più varietà nello stesso ordine.</p></div><div class="casella chiara"><span class="quando">Cucine</span><h3>Vassoio vivo 30×60</h3><p>Intero e non tagliato: si taglia in cucina, giorno per giorno.</p></div></div></section>
+<section class="fascia blu"><h2>Fiori commestibili ed erbe</h2><div class="griglia"><figure><img loading="lazy" src="assets/pag-fiori.webp" alt="Vaschetta di fiori di portulaca gialli, rosa e aranciati" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; display: block"><figcaption>Fiori di purciddana, tre colori nella stessa vaschetta.</figcaption></figure><figure><img loading="lazy" src="assets/pag-portulaca-basilico.webp" alt="Fiori di portulaca fucsia e basilico rosso in fiore" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; display: block"><figcaption>Purciddana fucsia e basilico rosso in fiore.</figcaption></figure><figure><img loading="lazy" src="assets/pag-basilico-calendula.webp" alt="Basilico rosso, calendula e germogli di portulaca" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; display: block"><figcaption>Basilico rosso, calendula e cime di purciddana.</figcaption></figure><figure><img loading="lazy" src="assets/pag-erbe.webp" alt="Erba cipollina, aneto, timo, menta, rosmarino e acetosa" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; display: block"><figcaption>Erba cipollina, aneto, timo, menta, rosmarino, acetosa.</figcaption></figure></div></section>
+<section class="fascia giallo"><h2>Tre proposte, sempre le stesse</h2><div class="griglia"><div class="casella" style="background: #ffffff"><h3>Box degustazione</h3><p>Cinque varietà da 40 g in un ordine solo, per capire cosa tenere in cucina.</p></div><div class="casella" style="background: #ffffff"><h3>Consegna ricorrente</h3><p>Ordine settimanale con impegno mensile: condizioni dedicate e semina sul tuo menù.</p></div><div class="casella" style="background: #ffffff"><h3>Prima vaschetta in prova</h3><p>Solo per la ristorazione: al primo contatto lascio in cucina un campione da 40 g. Si assaggia, poi si decide.</p></div></div><p style="font-weight: 600; margin-top: 24px">Niente 3×2 e niente svendite: preferisco condizioni chiare e sempre le stesse, concordate in chat.</p></section>
+<section class="fascia nero"><div class="due" style="align-items: start"><div><h2>Come si ordina</h2><p class="intro">Dimmi varietà e quantità: ti rispondo con giorno del taglio e condizioni.</p><div class="azioni"><a class="bot " href="https://wa.me/393515286188?text=Ciao%20Antonio%21%20Vorrei%20ordinare%20i%20microgreen.%0AVariet%C3%A0%3A%20%0AQuantit%C3%A0%3A%20" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></div></div><div><h2>Per le cucine</h2><p class="intro">Con qualche settimana di anticipo la semina segue il tuo menù: quello che chiedi, cresce per te.</p></div></div></section>
+<footer class="piede">
+<p class="voci"><a href="mailto:superetnafood@gmail.com">superetnafood@gmail.com</a><a href="https://www.instagram.com/superetnafood" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/superetnafood" target="_blank" rel="noopener">Facebook</a><a href="privacy.html">Privacy</a><a href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">Cookie policy</a><a class="preferenze-cookie" href="#">Preferenze cookie</a></p>
+<p>Super Etna Food — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · P.IVA 06189010876 · Si vende direttamente dal produttore</p>
+<p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione.</p>
+</footer>
 </x-dc>
 </body>
 </html>
