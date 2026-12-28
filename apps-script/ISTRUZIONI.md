@@ -65,5 +65,5 @@ Dopo aver incollato il nuovo Codice.gs: Esegui il deployment → Gestisci deploy
 
 ## Aggiornamento 28 dicembre 2026 · Yellow Month
 Ordini delle cassette con PayPal da yellow-month.html (azioni cassOrdine, cassCrea, cassCattura; schede Cassette e Codici).
-Aperti dall'8 al 31 gennaio 2027. Per provare prima: Proprietà script → YELLOW_PROVA = si, poi cancellarla.
+Aperti dal 28 dicembre 2026 al 31 gennaio 2027 (sul sito: dal 30 dicembre).
 I codici del gioco (CODICI_YELLOW) stanno solo nella copia incollata su Google, mai qui.
