@@ -8,7 +8,9 @@ const TAB = {
   Adozioni: ['email','password','adottante','formula','inizio','albero','telefono','consegna','creataIl','sceltaIl','mailInviata','utente','pacchetto','zona','indirizzo','pagamento','importo','ppOrdine','ppCattura','pagatoIl','prenotatoAlle'],
   Foto: ['id','numero','data','nota','fileId','src'],
   Diario: ['id','numero','data','tipo','testo','kg'],
-  Conferimenti: ['id','data','numero','utente','adottante','formula','fioritura','consegnaN','consegneTot','kg','cassette','importo','nota','creatoIl']
+  Conferimenti: ['id','data','numero','utente','adottante','formula','fioritura','consegnaN','consegneTot','kg','cassette','importo','nota','creatoIl'],
+  Cassette: ['id','creataIl','nome','email','telefono','cassetta','zona','consegna','importo','pagamento','ppOrdine','ppCattura','pagatoIl','codice'],
+  Codici: ['codice','ordine','data']
 };
 const DATI = ['password','adottante','email','formula','inizio','varieta','posizione','impianto','ultimaRaccolta','note','certificato','consegne','targa','telefono','consegnaPref'];
 const ALBERI_ADOTTABILI = 100;
@@ -21,6 +23,11 @@ const PREZZI = {
   argento: { nome: 'Un limone · argento', targa: 'argento', italia: 75,  catania: 40 },
   oro:     { nome: "Il tuo albero sull'Etna · oro", targa: 'oro',     italia: 130, catania: 80 }
 };
+// Yellow Month: cassette di limoni pagate online. Anche qui il prezzo vero lo decide questo file.
+// A mano (Catania e Acireale) la cassetta è piena: 5 e 10 kg. Spedita pesa meno, per restare nelle fasce del corriere.
+const CASSETTE = { '4,5': { italia: 12.99, catania: 5, aMano: '5' }, '9': { italia: 19.59, catania: 10, aMano: '10' } };
+const YELLOW = { dal: '2027-01-08', al: '2027-01-31', calendario: 'https://www.superetnafood.it/regali/calendario-2027-08a758c2.pdf', gioco: 'https://www.superetnafood.it/battaglia/?codice=' };
+const CODICI_YELLOW = ''; // i 20 codici del gioco, separati da spazi: solo nella copia incollata su Google, mai su GitHub
 const ORE_PRENOTAZIONE = 6; // un albero scelto ma non pagato torna libero dopo queste ore
 
 // ----- team di agenti: avvisi del lunedì, letti dal gestionale di campo -----
@@ -346,6 +353,33 @@ function riepilogo(ad) {
     '\nPayPal: ordine ' + (ad.ppOrdine || '—') + ' · transazione ' + (ad.ppCattura || '—');
 }
 
+// ---------- Yellow Month: cassette ----------
+function yellowAperto() {
+  const g = oggi(), prova = String(PropertiesService.getScriptProperties().getProperty('YELLOW_PROVA') || '').trim().toLowerCase() === 'si';
+  if (prova) return;
+  if (g < YELLOW.dal) throw new Error("Lo Yellow Month parte l'" + dataIt(YELLOW.dal) + ': torna a trovarmi quel giorno!');
+  if (g > YELLOW.al) throw new Error('Lo Yellow Month è finito. Per i limoni scrivimi su WhatsApp al 351 528 6188.');
+}
+function cassetta(id) { const c = String(id || '') && leggi('Cassette').find(x => x.id === String(id)); if (!c) throw new Error('Ordine non trovato: ricompila il modulo o scrivimi su WhatsApp.'); return c; }
+// Il primo codice libero della scheda Codici. Quelli dati su WhatsApp si segnano a mano nella colonna «ordine».
+function codiceGioco(ordine) {
+  let l = leggi('Codici');
+  if (!l.length && CODICI_YELLOW) { CODICI_YELLOW.trim().split(/\s+/).forEach(c => scrivi('Codici', { codice: c, ordine: '', data: '' })); l = leggi('Codici'); }
+  const x = l.find(c => c.codice && !c.ordine); if (!x) return '';
+  x.ordine = ordine; x.data = oggi(); scrivi('Codici', x); return x.codice;
+}
+function regaliDi(c) { return { pagamento: c.pagamento, calendario: c.pagamento === 'pagato' ? YELLOW.calendario : '', gioco: c.pagamento === 'pagato' && c.codice ? YELLOW.gioco + c.codice : '' }; }
+function riepilogoCassetta(c) { return c.nome + '\nMail: ' + c.email + '\nTelefono: ' + c.telefono + '\nCassetta: ' + c.cassetta + ' kg · ' + euro(c.importo) + '\n' + c.consegna + '\nCodice gioco: ' + (c.codice || 'nessuno') + '\nPayPal: ordine ' + (c.ppOrdine || '—') + ' · transazione ' + (c.ppCattura || '—'); }
+function mailCassetta(c) {
+  const g = regaliDi(c);
+  MailApp.sendEmail(c.email, 'Yellow Month · ordine confermato', 'Ciao ' + c.nome + ',\n\n' +
+    'il pagamento di ' + euro(c.importo) + ' è arrivato: grazie! La tua cassetta da ' + c.cassetta + ' kg di limoni è confermata.\n' + c.consegna + '\n' +
+    (c.zona === 'italia' ? 'Ti avviso io quando parte.' : 'Ti scrivo su WhatsApp per fissare il giorno.') + '\n\n' +
+    'IL TUO REGALO · il calendario 2027 da scaricare:\n' + g.calendario + '\n\n' +
+    (g.gioco ? 'SEI TRA I PRIMI 20 · apri questo link dal telefono e sblocchi la versione completa di Battaglia di agrumi, per giocare in squadra:\n' + g.gioco + '\n\n' : '') +
+    'Questa mail è un promemoria e non ha valore fiscale.\n\nAntonio Grasso\nSuper Etna Food · Acireale\nWhatsApp +39 351 528 6188');
+}
+
 function esegui(p) {
   if (String(p.azione).charAt(0) === 'm') master(p);
   const n = p.numero != null ? pad(p.numero) : (p.albero ? pad(p.albero.numero) : '');
@@ -366,7 +400,7 @@ function esegui(p) {
       try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Cambio albero · da n. ' + pad(vecchio.numero) + ' a n. ' + nn, (nuovo.adottante || 'Un adottante') + ' (' + (nuovo.utente || '—') + ') è passato dall\'albero n. ' + pad(vecchio.numero) + ' al n. ' + nn + '.'); } catch (e) {}
       return vista(trova(nn));
     }
-    case 'versione': return 'team-2026-12-22-formule';
+    case 'versione': return 'yellow-2026-12-28';
 
     // ----- cassette consegnate agli adottanti: registro conferimenti (letto anche dal gestionale di campo) -----
     case 'mTeam': return leggiTeam();
@@ -504,6 +538,63 @@ function esegui(p) {
         avvisaMe('Pagamento PayPal in verifica · ' + ad.utente, 'PayPal ha messo il pagamento in stato ' + cap.status + '. Quando risulta completato, apri la gestione e premi «Segna come pagata»: partono le credenziali.\n\n' + riepilogo(ad));
       }
       return entrata(ad);
+    }
+    // ----- Yellow Month: dati → PayPal → mail con calendario e codice del gioco -----
+    case 'cassOrdine': {
+      if (String(p.sito || '')) throw new Error('Richiesta non valida.');
+      yellowAperto(); ppConf();
+      const cache = CacheService.getScriptCache(), quanti = +(cache.get('ordini-ora') || 0);
+      if (quanti >= 40) throw new Error("In questo momento arrivano troppe richieste: riprova tra un'ora o scrivimi su WhatsApp.");
+      const k = String(p.cassetta || ''), zona = p.zona === 'catania' ? 'catania' : 'italia';
+      if (!Object.prototype.hasOwnProperty.call(CASSETTE, k)) throw new Error('Scegli una cassetta.');
+      const t = (c, max) => String(p[c] || '').replace(/\s+/g, ' ').trim().slice(0, max);
+      const nome = t('nome', 60), email = t('email', 120).toLowerCase(), tel = t('telefono', 30);
+      if (nome.length < 3) throw new Error('Scrivi nome e cognome.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Controlla la mail: è lì che ti arriva il calendario.');
+      if (tel.replace(/\D/g, '').length < 6) throw new Error('Scrivi un numero di telefono valido.');
+      let consegna;
+      if (zona === 'italia') {
+        const via = t('via', 120), cap = t('cap', 5), citta = t('citta', 60), prov = t('provincia', 2).toUpperCase(), presso = t('presso', 120);
+        if (!via || !/^\d{5}$/.test(cap) || !citta) throw new Error("Completa l'indirizzo di spedizione: via e numero, CAP di 5 cifre e città.");
+        consegna = 'Spedizione: ' + via + ', ' + cap + ' ' + citta + (prov ? ' (' + prov + ')' : '') + (presso ? ' · ' + presso : '');
+      } else { const note = t('note', 200); consegna = (p.luogo === 'Acireale' ? 'Consegna a mano ad Acireale' : 'Consegna a mano a Catania') + (note ? ' — ' + note : ''); }
+      const id = Utilities.getUuid(), importo = CASSETTE[k][zona].toFixed(2);
+      scrivi('Cassette', { id: id, creataIl: oggi(), nome: nome, email: email, telefono: tel, cassetta: zona === 'catania' ? CASSETTE[k].aMano : k, zona: zona, consegna: consegna, importo: importo, pagamento: 'attesa' });
+      cache.put('ordini-ora', String(quanti + 1), 3600);
+      return { id: id, importo: importo };
+    }
+    case 'cassCrea': {
+      const c = cassetta(p.id);
+      if (c.pagamento !== 'attesa') throw new Error('Questo ordine è già stato pagato: controlla la mail.');
+      yellowAperto();
+      const r = ppApi('post', '/v2/checkout/orders', { intent: 'CAPTURE',
+        purchase_units: [{ reference_id: 'yellow-month', custom_id: c.id, description: 'Yellow Month · cassetta di limoni da ' + c.cassetta + ' kg', amount: { currency_code: 'EUR', value: (+c.importo).toFixed(2) } }],
+        application_context: { brand_name: 'Super Etna Food', locale: 'it-IT', shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW' } });
+      if (r.code >= 300 || !r.j.id) throw new Error("PayPal non ha accettato l'ordine: riprova tra poco." + ppRif(r));
+      c.ppOrdine = r.j.id; scrivi('Cassette', c);
+      return { id: r.j.id };
+    }
+    case 'cassCattura': {
+      const c = cassetta(p.id);
+      if (c.pagamento !== 'attesa') return regaliDi(c);
+      const id = String(p.ordine || '');
+      if (!id || id !== c.ppOrdine) throw new Error('Ordine PayPal non riconosciuto: scrivimi su WhatsApp e controllo io.');
+      let r = ppApi('post', '/v2/checkout/orders/' + encodeURIComponent(id) + '/capture', null, { 'PayPal-Request-Id': 'cattura-' + id });
+      if (r.code >= 300 || r.j.status !== 'COMPLETED') r = ppApi('get', '/v2/checkout/orders/' + encodeURIComponent(id));
+      const pu = (r.j.purchase_units || [])[0] || {}, cap = ((pu.payments || {}).captures || [])[0] || {};
+      if (r.code >= 300 || !cap.id) throw new Error('Il pagamento non risulta completato su PayPal. Se ti è stato addebitato, scrivimi su WhatsApp.' + ppRif(r));
+      c.ppCattura = cap.id;
+      const torna = (pu.custom_id || cap.custom_id) === c.id && cap.amount && cap.amount.currency_code === 'EUR' && cap.amount.value === (+c.importo).toFixed(2);
+      if (!torna || cap.status !== 'COMPLETED') {
+        c.pagamento = 'verifica'; scrivi('Cassette', c);
+        avvisaMe('DA CONTROLLARE · cassetta Yellow Month', 'Pagamento in stato ' + cap.status + ', importo ' + JSON.stringify(cap.amount || {}) + '. Controllalo su PayPal, poi manda tu il calendario.\n\n' + riepilogoCassetta(c));
+        return regaliDi(c);
+      }
+      c.pagamento = 'pagato'; c.pagatoIl = oggi(); scrivi('Cassette', c);
+      try { c.codice = codiceGioco(c.nome + ' · PayPal'); scrivi('Cassette', c); } catch (e) {}
+      try { mailCassetta(c); } catch (e) { avvisaMe('ATTENZIONE · mail Yellow Month non partita', String(e) + '\n\n' + riepilogoCassetta(c)); }
+      avvisaMe('Cassetta pagata · ' + c.cassetta + ' kg · ' + euro(c.importo), riepilogoCassetta(c));
+      return regaliDi(c);
     }
     case 'mSegnaPagata': {
       const ad = adozione(p.utente); if (!ad) throw new Error('Adozione non trovata.');
