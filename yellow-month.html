@@ -22,7 +22,7 @@
 <script data-goatcounter="https://superetnafood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
-  var KEY = 'sef-consenso-analytics';
+  var KEY = 'sef-consenso-2';
   function loadAnalytics() {
     if (window.__gaLoaded) return;
     window.__gaLoaded = true;
@@ -264,7 +264,7 @@
         </div>
         </sc-if>
         <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Sito web<input name="sito" tabIndex="-1" autocomplete="off"></label></div>
-        <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.5; cursor: pointer"><input type="checkbox" name="privacy" required="required" style="margin-top: 3px; width: 20px; height: 20px; accent-color: #0D6E08; flex: none"><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>: uso i tuoi dati solo per l’ordine e la consegna.</span></label>
+        <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.5; cursor: pointer"><input type="checkbox" name="privacy" required="required" style="margin-top: 3px; width: 20px; height: 20px; accent-color: #0D6E08; flex: none"><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>: uso i tuoi dati solo per l’ordine e la consegna. Accetto le <a href="#condizioni">condizioni di vendita</a>.</span></label>
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #ECE6DC; padding-top: 20px">
           <span style="font-size: 18px">Totale <strong style="font-family: var(--font-heading); font-weight: 500; font-size: 34px; margin-left: 6px">{{ totale }}</strong></span>
           <button type="submit" disabled="{{ invio }}" style="background: #FFC439; color: #111111; border: 0; font-family: var(--font-body); font-weight: 700; font-size: 18px; border-radius: 999px; min-height: 54px; padding: 0 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">{{ testoInvia }}</button>
@@ -355,6 +355,21 @@
     </ol>
   </section>
 
+    <section id="condizioni" style="padding: clamp(48px, 7vw, 84px) 0 0; max-width: 72ch">
+      <h2 style="font-weight: 500; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.12; margin: 0">Condizioni di vendita</h2>
+      <ul style="padding-left: 20px; margin: 18px 0 0; display: grid; gap: 10px; font-size: 17px; line-height: 1.6">
+        <li><strong>Venditore</strong>: Azienda agricola Antonio Grasso — Super Etna Food, Via Stazione 83, 95024 Acireale (CT) · P.IVA 06189010876 · superetnafood@gmail.com · WhatsApp +39 351 528 6188.</li>
+        <li><strong>Offerta</strong>: valida dal 30 dicembre 2026 al 31 gennaio 2027, finché ci sono limoni sugli alberi.</li>
+        <li><strong>Prezzi</strong>: sono finali. Spedita in Italia: 4,5 kg a 12,99 € e 9 kg a 19,59 €, spedizione compresa. Consegnata a mano a Catania o Acireale: 5 kg a 5 € e 10 kg a 10 €.</li>
+        <li><strong>Pagamento</strong>: con PayPal o carta sul sito, oppure come ci accordiamo su WhatsApp. L’ordine è concluso quando ricevi la mail di conferma, o il mio messaggio se ordini in chat.</li>
+        <li><strong>Consegna</strong>: con corriere in tutta Italia, o a mano nel giorno concordato, al più tardi entro 30 giorni dall’ordine. Gli ordini dal 30 dicembre al 6 gennaio partono dal 7 gennaio. Se non riesco a consegnare, ti rimborso tutto.</li>
+        <li><strong>Recesso</strong>: i limoni sono freschi e deperibili, quindi non è previsto il ripensamento entro 14 giorni (art. 59, lett. d, del Codice del Consumo).</li>
+        <li><strong>Limoni rovinati o sbagliati</strong>: mandami una foto appena li ricevi, meglio entro 24 ore. Li sostituisco o ti rimborso. Resta sempre valida la garanzia legale di conformità.</li>
+        <li><strong>Omaggi</strong>: il calendario 2027 in PDF va a chi acquista una cassetta, il codice del gioco completo ai primi 20 ordini. Non sono convertibili in denaro.</li>
+        <li><strong>Documenti</strong>: vendo come produttore agricolo (art. 34 del DPR 633/72). Se acquisti con partita IVA, scrivimi prima di pagare.</li>
+      </ul>
+    </section>
+
   <section style="margin: clamp(48px, 7vw, 84px) 0 0; background: #F5E11A; color: #1A1A1A; border-radius: 26px; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px">
     <div style="min-width: 0; flex: 1 1 360px">
       <h2 style="font-weight: 500; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Yellow Month finisce il 31 gennaio</h2>
@@ -373,7 +388,7 @@
 
 <aside id="privacy-banner" role="region" aria-label="Informativa privacy" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #0D6E08; color: #ffffff; padding: 16px clamp(16px, 5vw, 48px); box-shadow: 0 -6px 24px rgba(0,0,0,0.18)">
   <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
-    <p style="flex: 1 1 320px; font-size: 17px; line-height: 1.6; margin: 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Contiamo le visite in modo anonimo, senza cookie. Se accetti, usiamo anche Google Analytics per capire meglio quali pagine vengono lette. I dati non vengono diffusi né venduti. <a href="privacy.html" style="color: #F5E11A; text-decoration: underline">Informativa completa</a></p>
+    <p style="flex: 1 1 320px; font-size: 17px; line-height: 1.6; margin: 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Contiamo le visite in modo anonimo, senza cookie. Se accetti, usiamo anche Google Analytics, per capire quali pagine vengono lette, e il pixel di Meta, per misurare le nostre inserzioni su Facebook e Instagram. <a href="privacy.html" style="color: #F5E11A; text-decoration: underline">Informativa completa</a></p>
     <div style="display: flex; gap: 10px; flex-wrap: wrap">
       <button type="button" id="privacy-rifiuta" class="btn" style="background: transparent; color: #ffffff; border-color: color-mix(in srgb, #ffffff 60%, transparent); font-weight: 600; font-size: 17px; border-radius: 999px; white-space: nowrap; cursor: pointer">Solo essenziali</button>
       <button type="button" id="privacy-accetta" class="btn" style="background: #F5E11A; color: #1A1A1A; border-color: #F5E11A; font-weight: 700; font-size: 17.5px; border-radius: 999px; white-space: nowrap; cursor: pointer">Accetta</button>
