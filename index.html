@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <title>Super Etna Food — limoni, microgreen e zafferano dell'Etna</title>
+<meta name="description" content="Limoni che maturano sulla pietra nera: 550 alberi ad Acireale, ai piedi dell’Etna. Raccolti il giorno dopo il tuo messaggio e spediti in tutta Italia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Super Etna Food — limoni che maturano sulla pietra nera">
+<meta property="og:description" content="550 alberi ad Acireale, ai piedi dell’Etna. Raccolti il giorno dopo il tuo messaggio.">
+<meta property="og:image" content="https://www.superetnafood.it/assets/cassetta-limoni-raccolta-2.jpg">
+<meta property="og:url" content="https://www.superetnafood.it/">
+<style>html{background:#1F47B5}body{margin:0}</style>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="ds/styles.css">
-<script src="ds/ds-bundle.js"></script>
-<script src="image-slot.js"></script>
 <script src="sef-api.js"></script>
 <script data-goatcounter="https://superetnafood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
@@ -33,289 +37,133 @@
 })();
 </script>
 <script src="consenso.js"></script>
-
 <link rel="stylesheet" href="fonts/caratteri.css">
 <style>
-  :root { --font-heading: 'Young Serif', Georgia, serif; --font-body: 'Instrument Sans', system-ui, sans-serif; font-synthesis-weight: none; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: var(--font-body); font-size: 17px; text-wrap: pretty; overflow-x: hidden; }
-  h1, h2, h3, blockquote, th, .nav-brand { font-family: var(--font-heading); }
-  .nav, .btn, .table td, .tag { font-family: var(--font-body); }
-  a { color: #0A5806; }
-  a:hover { color: #0D6E08; }
-  img { max-width: 100%; height: auto; }
-  :focus-visible { outline: 2px solid #E8A838; outline-offset: 2px; }
-  image-slot, image-slot * { touch-action: pan-y !important; }
-  @media (pointer: coarse) { image-slot { pointer-events: none !important; } }
-  @media (max-width: 1000px) { #hero-grid { grid-template-columns: 1fr !important; } }
-  a.nav-plate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 76px; min-width: 0; flex: 0 1 auto; padding: 0 clamp(10px, 1.6vw, 26px); box-sizing: border-box; border-radius: 5px; background-color: #B98868; background-image: url('assets/targa-fascia.jpg'); background-size: cover; background-position: center; border: none; box-shadow: none; -webkit-mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); mask-image: radial-gradient(115% 130% at 50% 50%, #000 52%, rgba(0,0,0,0.55) 78%, transparent 100%); color: #F7E9CF; text-shadow: 0 1px 2px rgba(36,16,4,0.7); font-weight: 700; font-size: clamp(18.5px, 1.5vw, 22px); white-space: nowrap; text-decoration: none; }
-  a.nav-plate:hover { background-color: #C99A7B; color: #FFF3DC; }
-  a.nav-plate[aria-current="page"] { color: #FFF3DC; background-color: #8E5F3E; }
-  .nav-glyph { display: block; position: relative; flex: 0 0 auto; }
-  .nav-glyph i { position: absolute; display: block; }
-  .nav-glyph-lemon { width: 28px; height: 19px; background: linear-gradient(160deg, #FFE58A 0%, #FFD84D 45%, #F2B90E 100%); clip-path: path('M 0,9.5 C 1,3.5 6,0 14,0 C 22,0 27,3.5 28,9.5 C 27,15.5 22,19 14,19 C 6,19 1,15.5 0,9.5 Z'); }
-  .nav-glyph-sprout { width: 34px; height: 22px; }
-  .nav-glyph-sprout .st1 { left: 6px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
-  .nav-glyph-sprout .st2 { left: 12px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
-  .nav-glyph-sprout .st3 { left: 18px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
-  .nav-glyph-sprout .st4 { left: 24px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
-  .nav-glyph-sprout .mass { left: 1px; top: 0; width: 32px; height: 11px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: linear-gradient(#8FCC63, #4E8B3A); }
-  .nav-glyph-sprout .tuft-l { left: 5px; top: -2px; width: 9px; height: 7px; border-radius: 50%; background: #9AD46E; }
-  .nav-glyph-sprout .tuft-r { left: 19px; top: -1px; width: 8px; height: 6px; border-radius: 50%; background: #7FBF5A; }
-  .nav-glyph-sprout .tray { left: 2px; bottom: 0; width: 30px; height: 6px; border-radius: 1px 1px 3px 3px; background: linear-gradient(#8E5F3E, #5C3A22); }
-  .nav-glyph-crocus { width: 26px; height: 17px; }
-  .nav-glyph-crocus .pt { bottom: 0; width: 9px; height: 14px; border-radius: 50% 50% 42% 42%; background: #B983D8; }
-  .nav-glyph-crocus .pt-l { left: 0; transform: rotate(-24deg); }
-  .nav-glyph-crocus .pt-c { left: 8.5px; }
-  .nav-glyph-crocus .pt-r { right: 0; transform: rotate(24deg); }
-  .nav-glyph-crocus .st { top: 0; width: 2px; height: 7px; border-radius: 1px; background: #E2622A; }
-  .nav-glyph-crocus .st-l { left: 9px; transform: rotate(-26deg); }
-  .nav-glyph-crocus .st-c { left: 12.5px; }
-  .nav-glyph-crocus .st-r { left: 16px; transform: rotate(26deg); }
-  .nav-glyph-leaf { width: 28px; height: 14px; }
-  .nav-glyph-leaf .lf { top: 0; width: 15px; height: 10px; border-radius: 100% 0 100% 0; background: #7FBF5A; }
-  .nav-glyph-leaf .lf-l { left: 0; transform: rotate(-8deg); }
-  .nav-glyph-leaf .lf-r { right: 0; transform: rotate(172deg); background: #5F9E3E; }
-  .nav-glyph-lock { width: 16px; height: 18px; }
-  .nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
-  .nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }
-  .home-menu { position: absolute; top: clamp(10px, 2vw, 24px); right: clamp(10px, 2vw, 24px); z-index: 50; }
-  .home-menu .nav-toggle { display: none; }
-  .home-menu .nav-burger { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 52px; height: 52px; padding: 13px; box-sizing: border-box; cursor: pointer; border-radius: 12px; background: #B98868 url('assets/targa-fascia.jpg') center / cover; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
-  .home-menu .nav-burger span { display: block; height: 2.5px; background: #3A1B08; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
-  .home-menu .nav-toggle:checked + .nav-burger span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
-  .home-menu .nav-toggle:checked + .nav-burger span:nth-child(2) { opacity: 0; }
-  .home-menu .nav-toggle:checked + .nav-burger span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
-  .home-menu .nav-links { display: none; position: absolute; right: 0; top: 62px; width: min(300px, calc(100vw - 32px)); flex-direction: column; gap: 6px; padding: 10px; box-sizing: border-box; border-radius: 14px; background: #7A5432; box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
-  .home-menu .nav-toggle:checked ~ .nav-links { display: flex; }
-  .home-menu .nav-links > a.nav-plate { width: 100%; height: 64px; flex-direction: row; gap: 12px; font-size: 21px; }
-  .home-menu .nav-links > a.btn { width: 100%; min-height: 52px; justify-content: center; box-sizing: border-box; margin-top: 4px; }
-  @keyframes heroIn { 0% { opacity: 0; } 4%, 24% { opacity: 1; } 24.1%, 100% { opacity: 0; } }
-  @keyframes heroUltima { 0% { opacity: 0; } 4%, 20% { opacity: 1; } 24%, 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { [style*="heroIn"], [style*="heroUltima"] { animation: none !important; } }
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#1F47B5}
+a{color:inherit}a:hover{opacity:.85}
+:focus-visible{outline:3px solid #FFC71F;outline-offset:3px;border-radius:6px}
+.testata{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding:20px 5cqi;color:#fff}
+.marchio{display:flex;align-items:center;gap:14px;text-decoration:none;font-family:'Caprasimo',Georgia,serif;font-size:22px}
+.marchio img{width:68px;height:68px;border-radius:50%;display:block}
+.testata nav{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:600}
+.testata nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
+.apri{display:none;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#FFC71F;color:#0F0F11;font:700 17px 'Instrument Sans',Arial,sans-serif;cursor:pointer}
+.pie{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:960px){.testata{flex-wrap:nowrap;gap:12px}.apri{display:block;flex:none;padding:0 17px}.testata nav{display:none}.testata nav.aperto{display:grid;position:absolute;left:5cqi;right:5cqi;top:100%;gap:0;background:#0F0F11;border-radius:18px;padding:10px 22px;box-shadow:0 18px 44px rgba(0,0,0,.35);font-size:21px}.testata nav.aperto a{min-height:54px}.marchio{font-size:20px;gap:10px}.marchio img{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </helmet>
-
-<section style="background: #0D6E08; position: relative">
-  <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
-
-    <div id="hero-grid" style="display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 32px); align-items: stretch; padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 5vw, 64px)">
-      <div style="min-width: 0">
-        <div style="position: relative; min-width: 0; margin-bottom: clamp(20px, 3vw, 32px)">
-        <div style="position: relative; min-width: 0; width: 100%; aspect-ratio: 4624 / 2080; overflow: hidden; border-radius: 18px">
-          <a href="index.html" style="position: absolute; top: clamp(10px, 2vw, 24px); left: clamp(10px, 2vw, 24px); z-index: 2; display: block; line-height: 0"><img src="assets/logo-round.png" alt="Super Etna Food, azienda agricola etnea" style="width: clamp(84px, 15vw, 190px); max-width: 100%; border-radius: 50%; box-shadow: 0 6px 20px rgba(0,0,0,0.3)"></a>
-        <image-slot id="home-hero" shape="rect" fit="cover" src="assets/limoneto-etna.jpg" role="img" aria-label="Il limoneto di Acireale con l'Etna sullo sfondo" placeholder="Foto larga del campo" style="position: absolute; inset: 0; width: 100%; height: 100%"></image-slot>
-          <img src="assets/etna-mano-di-buddha.jpg" alt="L'Etna innevato sopra il limoneto, con un cedro mano di Buddha in primo piano" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 1; animation: heroIn 30s ease-in-out -1.2s infinite">
-          <img src="assets/etna-tramonto.jpg" alt="L'Etna al tramonto sopra il limoneto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 1; animation: heroIn 30s ease-in-out 4.8s infinite">
-          <img src="assets/etna-limoneto-sereno.jpg" alt="L'Etna innevato e il limoneto carico di frutti in una giornata serena" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 1; animation: heroIn 30s ease-in-out 10.8s infinite">
-          <img src="assets/etna-cassetta-limoni.jpg" alt="Una cassetta di limoni appena raccolti, con l'Etna innevato sullo sfondo" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 1; animation: heroUltima 30s ease-in-out 16.8s infinite">
-      </div>
-        <div class="home-menu">
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
-    <label for="nav-toggle" class="nav-burger" aria-label="Apri il menù"><span></span><span></span><span></span></label>
-    <div class="nav-links">
-  <a class="nav-plate" href="limoni.html"><span>Limoni</span><span class="nav-glyph nav-glyph-lemon"></span></a>
-  <a class="nav-plate" href="microgreen.html"><span>Microgreen</span><span class="nav-glyph nav-glyph-sprout"><i class="st1"></i><i class="st2"></i><i class="st3"></i><i class="st4"></i><i class="mass"></i><i class="tuft-l"></i><i class="tuft-r"></i><i class="tray"></i></span></a>
-  <a class="nav-plate" href="zafferano.html"><span>Zafferano</span><span class="nav-glyph nav-glyph-crocus"><i class="pt pt-l"></i><i class="pt pt-c"></i><i class="pt pt-r"></i><i class="st st-l"></i><i class="st st-c"></i><i class="st st-r"></i></span></a>
-  <a class="nav-plate" href="chi-siamo.html"><span>Il Fondo</span><span class="nav-glyph nav-glyph-leaf"><i class="lf lf-l"></i><i class="lf lf-r"></i></span></a>
-  <a class="nav-plate" href="area-riservata.html"><span>Area riservata</span><span class="nav-glyph nav-glyph-lock"><i class="sh"></i><i class="bd"></i></span></a>
-  <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px; white-space: nowrap" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
-  </div>
-  </div>
-        </div>
-        <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px">
-          <div style="min-width: 0">
-            <span style="display: block; font-size: 17px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 95%, transparent); margin-bottom: 16px">Acireale · versante est dell'Etna</span>
-        <h1 style="font-weight: 700; font-size: clamp(28px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: #ffffff">Limoni che maturano<br>sulla pietra nera</h1>
-          </div>
-          <div style="min-width: 0">
-            <p style="font-size: clamp(18px, 1.6vw, 19px); line-height: 1.65; margin: 0; max-width: none; color: color-mix(in srgb, #ffffff 95%, transparent)">550 alberi su settemila metri quadri di terra lavica. I limoni restano sulla pianta fino all'ultimo momento: basta un tuo messaggio e il mattino seguente iniziamo la raccolta per spedirteli immediatamente.</p>
-        <div style="display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap">
-          <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
-          <a class="btn" style="background: #E8A838; color: #33230A; border-color: #E8A838; font-weight: 600; font-size: 18px; border-radius: 999px" href="#ora">Cosa c'è in campo</a>
-        </div>
-          </div>
-        </div>
-        <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px">
-  <aside aria-label="Adotta un limone" style="background: #F5E11A; color: #2A2400; box-shadow: 0 10px 30px color-mix(in srgb, #000000 28%, transparent); border-radius: 18px; padding: clamp(20px, 2.6vw, 30px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 18px">
-    <div style="min-width: 0">
-      <span style="display: block; font-size: 15.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0A5806; margin-bottom: 8px">Adotta un limone · tutta Italia</span>
-      <p style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.25; margin: 0">Un albero sull’Etna con il nome che scegli tu, e i suoi limoni a casa.</p>
-      <p style="font-size: 17px; line-height: 1.5; margin: 10px 0 0">Per un anno, da 30 € spedizione inclusa o da 20 € con consegna a mano a Catania e Acireale. {{ nLiberi }} alberi ancora liberi.</p>
-    </div>
-    <a class="btn" style="background: #0D6E08; color: #ffffff; border-color: #0D6E08; font-weight: 700; font-size: 18px; border-radius: 999px; white-space: nowrap" href="adotta.html" onClick="{{ contaAdotta }}">Scegli il tuo albero →</a>
-  </aside>
-        </div>
-      </div>
-      
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 2px solid #ffffff; border-bottom: 1px solid color-mix(in srgb, #ffffff 40%, transparent)">
-      <div style="padding: 14px 18px 16px 0">
-        <span style="display: block; font-family: var(--font-heading); font-weight: 500; font-size: 34px; line-height: 1.1; color: #ffffff">550</span>
-        <p style="font-size: 17.5px; letter-spacing: 0.06em; text-transform: uppercase; margin: 4px 0 0; color: color-mix(in srgb, #ffffff 95%, transparent)">alberi in filare</p>
-      </div>
-      <div style="padding: 14px 18px 16px 0">
-        <span style="display: block; font-family: var(--font-heading); font-weight: 500; font-size: 34px; line-height: 1.1; color: #ffffff">7.000 m²</span>
-        <p style="font-size: 17.5px; letter-spacing: 0.06em; text-transform: uppercase; margin: 4px 0 0; color: color-mix(in srgb, #ffffff 95%, transparent)">di terra nera</p>
-      </div>
-      <div style="padding: 14px 18px 16px 0">
-        <span style="display: block; font-family: var(--font-heading); font-weight: 500; font-size: 34px; line-height: 1.1; color: #ffffff">1 giorno</span>
-        <p style="font-size: 17.5px; letter-spacing: 0.06em; text-transform: uppercase; margin: 4px 0 0; color: color-mix(in srgb, #ffffff 95%, transparent)">fra ordine e raccolta</p>
-      </div>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(24px, 3vw, 40px); padding: clamp(32px, 5vw, 56px) 0 clamp(36px, 6vw, 64px)">
-      <div style="color: #ffffff">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="home-limoni-thumb-cassetta" shape="rect" fit="cover" src="assets/cassetta-limoni-raccolta-2.jpg" role="img" aria-label="Cassetta di limoni appena raccolti nel fondo" placeholder="Foto limoni" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <a class="btn" style="display: flex; justify-content: center; margin-top: 16px; width: 100%; box-sizing: border-box; background: #F5E11A; color: #1A1A1A; border-color: #F5E11A; font-weight: 700; font-size: 19px; border-radius: 999px" href="limoni.html">Scopri i limoni</a>
-        <p style="font-size: 18px; font-weight: 700; line-height: 1.6; margin: 8px 0 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Tre varietà vecchie di decenni. A novembre tocca al Primofiore.</p>
-      </div>
-      <div style="color: #ffffff">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="home-microgreen-thumb" shape="rect" fit="cover" src="assets/microgreen-vassoio.jpg" role="img" aria-label="Vassoio di microgreen misti appena tagliati" placeholder="Foto microgreen" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <a class="btn" style="display: flex; justify-content: center; margin-top: 16px; width: 100%; box-sizing: border-box; background: #C1272D; color: #ffffff; border-color: #C1272D; font-weight: 700; font-size: 19px; border-radius: 999px" href="microgreen.html">Scopri i microgreen</a>
-        <p style="font-size: 18px; font-weight: 700; line-height: 1.6; margin: 8px 0 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Il seme parte col tuo ordine, le forbici passano il giorno del ritiro.</p>
-      </div>
-      <div style="color: #ffffff">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="home-zafferano-thumb" shape="rect" fit="cover" src="assets/zafferano-fiore-dettaglio.jpg" role="img" aria-label="Fiore di zafferano aperto con gli stimmi rossi in evidenza" placeholder="Foto zafferano" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <a class="btn" style="display: flex; justify-content: center; margin-top: 16px; width: 100%; box-sizing: border-box; background: #7C2D8E; color: #ffffff; border-color: #7C2D8E; font-weight: 700; font-size: 19px; border-radius: 999px" href="zafferano.html">Scopri lo zafferano</a>
-        <p style="font-size: 18px; font-weight: 700; line-height: 1.6; margin: 8px 0 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Raccolta 2026 esaurita: si prenota già la 2027.</p>
-      </div>
-      <div style="color: #ffffff">
-        <div style="aspect-ratio: 4 / 3"><image-slot id="home-fondo-thumb" shape="rect" fit="cover" src="assets/potatura.jpg" role="img" aria-label="Un limone appena potato nel fondo di famiglia" placeholder="Foto del fondo" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <a class="btn" style="display: flex; justify-content: center; margin-top: 16px; width: 100%; box-sizing: border-box; background: #F5E11A; color: #1A1A1A; border-color: #F5E11A; font-weight: 700; font-size: 19px; border-radius: 999px" href="chi-siamo.html">Scopri il fondo</a>
-        <p style="font-size: 18px; font-weight: 700; line-height: 1.6; margin: 8px 0 0; color: color-mix(in srgb, #ffffff 95%, transparent)">Gli stessi filari di famiglia, ripresi in mano da me.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px)">
-
-  <sc-if value="{{ mostraTabella }}" hint-placeholder-val="{{ true }}">
-    <section id="ora" style="padding: clamp(44px, 7vw, 80px) 0 0">
-      <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 24px">
-        <h2 style="font-weight: 700; font-size: clamp(30px, 4.4vw, 50px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Cosa c'è in campo</h2>
-        <span style="font-size: 15.5px; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Ottobre 2026</span>
-      </div>
-      <div style="overflow-x: auto">
-        <table class="table" style="font-size: 17px; font-weight: 700; min-width: 620px">
-          <thead>
-            <tr><th style="width: 22%">Prodotto</th><th style="width: 28%">Varietà</th><th style="width: 20%">Finestra</th><th style="width: 16%">Formato</th><th style="width: 14%">Stato</th></tr>
-          </thead>
-          <tbody>
-            <tr><td style="font-family: var(--font-heading); font-size: 20px">Primofiore</td><td>Monachello, Nostrale, Femminello Zagara Bianca</td><td>Ottobre – dicembre</td><td>5, 10 o 20 kg</td><td><span class="tag" style="background: #16A34A; color: #ffffff; font-weight: 700">Sotto le forbici</span></td></tr>
-            <tr><td style="font-family: var(--font-heading); font-size: 20px">Verdello</td><td>Le stesse tre varietà</td><td>Agosto – settembre</td><td>5, 10 o 20 kg</td><td><span class="tag" style="background: #6B7280; color: #ffffff; font-weight: 700">Concluso</span></td></tr>
-            <tr><td style="font-family: var(--font-heading); font-size: 20px">Bianchetto</td><td>Le stesse tre varietà</td><td>Aprile – giugno</td><td>5, 10 o 20 kg</td><td><span class="tag" style="background: #6B7280; color: #ffffff; font-weight: 700">Dorme</span></td></tr>
-            <tr><td style="font-family: var(--font-heading); font-size: 20px">Microgreen</td><td>Dieci varietà in rotazione, più quelle su richiesta</td><td>Tutto l'anno, su semina</td><td>Vassoio o vasetto</td><td><span class="tag" style="background: #C1272D; color: #ffffff; font-weight: 700">A chiamata</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="font-size: 19px; line-height: 1.7; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin: 14px 0 0">Quanto entra in cassetta lo decide la giornata di raccolta. Il prezzo lo scrivo in chat, prima di salire sull'albero.</p>
-    </section>
-  </sc-if>
-
-  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(44px, 7vw, 80px) 0 0">
-    <div style="min-width: 0">
-      <span style="display: block; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-bottom: 14px">Limoni</span>
-      <h2 style="font-weight: 700; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0">Tre varietà, tre momenti dell'anno</h2>
-      <p style="font-size: 22px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin: 20px 0 0; max-width: 52ch">Monachello per la cottura e le conserve, Nostrale da spremuta, Femminello Zagara Bianca per la pasticceria.</p>
-      <p style="margin: 20px 0 0"><a href="limoni.html" style="font-size: 22px; font-weight: 600">Le tre varietà, una per una →</a></p>
-    </div>
-    <figure style="margin: 0; min-width: 0">
-      <div style="aspect-ratio: 4 / 3"><image-slot id="home-limoni-varieta" shape="rect" fit="cover" src="assets/verdello-pianta.jpg" role="img" aria-label="Verdello ancora acerbo sulla pianta" placeholder="Le varietà" style="display: block; width: 100%; height: 100%"></image-slot></div>
-    </figure>
-  </section>
-
-  <section style="padding: clamp(44px, 7vw, 80px) 0 0">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(24px, 4vw, 56px); align-items: center">
-      <figure style="margin: 0; min-width: 0">
-        <div style="aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden"><image-slot id="home-microgreen-ravanello" shape="rect" fit="cover" src="assets/microgreen-ravanello.jpg" role="img" aria-label="Vassoio di ravanello Red Rubin con gambi rossi su fibra di cocco" placeholder="Vassoio di ravanello" style="display: block; width: 100%; height: 100%"></image-slot></div>
-        <figcaption style="font-family: var(--font-heading); font-style: italic; font-size: 20px; line-height: 1.5; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-top: 14px">Ravanello Red Rubin, due giorni prima del taglio.</figcaption>
-      </figure>
-      <div style="min-width: 0">
-        <span style="display: block; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-bottom: 14px">Microgreen</span>
-        <h2 style="font-weight: 700; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; max-width: 26ch">Microgreen che non conoscono il frigorifero</h2>
-        <p style="font-size: 22px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin: 20px 0 0">Nessuna scorta: si semina quando ordini e si taglia il giorno del ritiro. Dieci varietà in rotazione.</p>
-      </div>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px clamp(24px, 4vw, 56px); margin-top: 32px">
-      <div>
-        <h3 style="font-weight: 600; font-size: 24px; line-height: 1.3; margin: 0">Semina a chiamata</h3>
-        <p style="font-size: 20px; line-height: 1.6; margin: 8px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Dal tuo messaggio al taglio, il tempo che serve alla varietà.</p>
-      </div>
-      <div>
-        <h3 style="font-weight: 600; font-size: 24px; line-height: 1.3; margin: 0">Semi biologici</h3>
-        <p style="font-size: 20px; line-height: 1.6; margin: 8px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Su fibra di cocco o compost, con l'acqua del pozzo sotto la lava.</p>
-      </div>
-      <div>
-        <h3 style="font-weight: 600; font-size: 24px; line-height: 1.3; margin: 0">Niente in mezzo</h3>
-        <p style="font-size: 20px; line-height: 1.6; margin: 8px 0 0; color: color-mix(in srgb, var(--color-text) 90%, transparent)">Né trattamenti, né corrieri, né giorni di scaffale.</p>
-      </div>
-    </div>
-    <p style="margin: 24px 0 0"><a href="microgreen.html" style="font-size: 22px; font-weight: 600">Le varietà e gli usi in cucina →</a></p>
-  </section>
-
-  <section style="padding: clamp(44px, 7vw, 80px) 0 0">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(24px, 4vw, 64px); align-items: center">
-      <figure style="margin: 0; min-width: 0; order: 2">
-        <div style="aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden"><image-slot id="home-zafferano-vasetto" shape="rect" fit="cover" src="assets/zafferano-vasetto-stimmi.jpg" role="img" aria-label="Vasetto con fiori e stimmi di zafferano appena raccolti" placeholder="Il vasetto della raccolta" style="display: block; width: 100%; height: 100%"></image-slot></div>
-      </figure>
-      <div style="min-width: 0; order: 1">
-        <span style="display: block; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-bottom: 14px">Zafferano</span>
-        <h2 style="font-weight: 700; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; max-width: 22ch">Raccolta 2026 esaurita, si prenota la 2027</h2>
-        <p style="font-size: 22px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin: 20px 0 0; max-width: 52ch">Un fiore, tre stimmi, nessuna scorta: ogni annata finisce prima della prossima fioritura.</p>
-        <p style="margin: 20px 0 0"><a href="zafferano.html" style="font-size: 22px; font-weight: 600">Lo zafferano del fondo →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <sc-if value="{{ mostraStoria }}" hint-placeholder-val="{{ true }}">
-    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(44px, 7vw, 80px) 0 0">
-      <figure style="margin: 0; min-width: 0">
-        <div style="aspect-ratio: 5 / 4"><image-slot id="home-fondo" shape="rect" fit="cover" src="assets/potatura.jpg" role="img" aria-label="Un limone appena potato nel fondo di famiglia ad Acireale" placeholder="Il fondo, o tu al lavoro" style="display: block; width: 100%; height: 100%"></image-slot></div>
-      </figure>
-      <div style="min-width: 0">
-        <span style="display: block; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin-bottom: 14px">Il fondo</span>
-        <h2 style="font-weight: 700; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; max-width: 22ch">Il limoneto è di famiglia da tre generazioni</h2>
-        <p style="font-size: 22px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin: 20px 0 0; max-width: 52ch">Gli stessi filari, la stessa acqua, un impianto che ha più anni di me.</p>
-        <p style="margin: 20px 0 0"><a href="chi-siamo.html" style="font-size: 22px; font-weight: 600">La storia del fondo →</a></p>
-      </div>
-    </section>
-  </sc-if>
-
-  <section style="padding: clamp(48px, 8vw, 88px) 0 0">
-    <h2 style="font-weight: 700; font-size: clamp(30px, 4.8vw, 54px); line-height: 1.06; letter-spacing: -0.02em; margin: 0; max-width: 24ch">Dimmi cosa ti serve e per quando</h2>
-    <p style="font-size: 22px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 90%, transparent); margin: 18px 0 0">Rispondo io, dal campo: prezzo del giorno, quantità e data del ritiro.</p>
-    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px">
-      <a class="btn" style="background: #25D366; color: #0B2E10; border-color: #25D366; font-weight: 600; font-size: 18px; border-radius: 999px" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
-      <a class="btn btn-secondary" style="font-size: 18px; border-radius: 999px" href="mailto:superetnafood@gmail.com">superetnafood@gmail.com</a>
-      <a class="btn btn-ghost" style="font-size: 18px; border-radius: 999px" href="https://www.instagram.com/superetnafood" target="_blank" rel="noopener">@superetnafood</a>
-    </div>
-  </section>
-
-  <footer style="padding: clamp(36px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); font-size: 15.5px; line-height: 1.8; color: color-mix(in srgb, var(--color-text) 90%, transparent)">
-    <p style="margin: 0">Super Etna Food — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · superetnafood@gmail.com · P.IVA 06189010876 · Si vende direttamente dal produttore</p>
-    <p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione. · <a href="privacy.html">Privacy</a> · <a href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">Cookie policy</a> · <a href="#" class="preferenze-cookie">Preferenze cookie</a></p>
-  </footer>
+<div style="container-type: inline-size; background: #1F47B5; color: #ffffff; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 18px; line-height: 1.55; overflow: hidden">
+<sc-if value="{{ promo }}" hint-placeholder-val="{{ false }}"><a href="yellow-month.html" onClick="{{ contaPromo }}" style="display: block; background: #FFC71F; color: #0F0F11; padding: 13px 5cqi; text-align: center; font-weight: 700; font-size: 18px; line-height: 1.35">Yellow Month: limoni a 1&nbsp;€ al kg, più spedizione, fino al 31 gennaio</a></sc-if>
+<section id="su" style="position: relative; background: #1F47B5; min-height: clamp(800px, 70cqi, 980px)">
+<img fetchpriority="high" src="{{ foto }}" alt="{{ alt }}" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - 300px); object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 56%); mask-image: linear-gradient(180deg, transparent 0%, #000 56%)">
+<svg aria-hidden="true" viewBox="0 0 1280 150" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(70px, 11cqi, 150px); display: block">
+<path d="M0 70 L22 48 L61 41 L88 58 L132 64 L151 36 L196 24 L223 30 L240 55 L292 61 L338 47 L371 52 L402 82 L455 86 L489 63 L531 60 L566 88 L623 94 L661 71 L702 66 L744 90 L795 84 L823 55 L868 50 L902 72 L951 70 L979 38 L1012 29 L1046 58 L1094 66 L1131 42 L1172 38 L1205 62 L1246 56 L1280 36 L1280 150 L0 150Z" fill="#232327"></path>
+<path d="M0 102 L38 84 L74 70 L109 76 L141 99 L187 92 L214 62 L251 60 L279 93 L334 97 L376 80 L419 84 L447 114 L512 110 L545 93 L588 98 L621 119 L684 116 L713 98 L761 101 L797 118 L846 110 L879 86 L921 88 L957 107 L1003 100 L1034 68 L1071 66 L1102 97 L1158 98 L1191 75 L1231 78 L1280 97 L1280 150 L0 150Z" fill="#0F0F11"></path>
+</svg>
+<header class="testata">
+<a href="#su" class="marchio"><img src="assets/logo-round.webp" alt="" width="68" height="68">Super Etna Food</a>
+<button type="button" class="apri" onClick="{{ apriMenu }}" aria-expanded="{{ menu }}" aria-controls="menu">{{ etMenu }}</button>
+<nav id="menu" class="{{ clMenu }}" aria-label="Pagine del sito"><a href="limoni.html">Limoni</a><a href="microgreen.html">Microgreen</a><a href="zafferano.html">Zafferano</a><a href="chi-siamo.html">Il fondo</a><a href="adotta.html">Adotta</a><a href="area-riservata.html">Area riservata</a></nav>
+</header>
+<div style="position: relative; padding: clamp(10px, 1.6cqi, 24px) 5cqi 0; text-align: center">
+<h1 style="margin: 0 auto; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: clamp(43px, 8.1cqi, 108px); line-height: 1; letter-spacing: -0.025em; max-width: 11.5em; text-wrap: balance">Limoni che maturano sulla pietra nera</h1>
+<p style="margin: 22px auto 0; font-size: 21px; line-height: 1.4; font-weight: 600; max-width: 60ch; text-wrap: balance">Restano sull’albero fino al tuo messaggio. Il mattino dopo li raccolgo.</p>
 </div>
-
+</section>
+<section id="calendario" style="background: #0F0F11; padding: clamp(14px, 1.6cqi, 24px) 5cqi clamp(44px, 5.6cqi, 80px); display: flex; flex-wrap: wrap; align-items: center; gap: 30px 4.5cqi">
+<div style="flex: 1 1 320px; min-width: 0; display: grid; justify-items: start; gap: 6px">
+<span style="font-weight: 600; font-size: 20px">{{ prep }}</span>
+<h2 style="margin: 0; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: clamp(56px, 7cqi, 92px); line-height: 1; letter-spacing: -0.025em; color: #FFC71F">{{ mese }}</h2>
+<p style="margin: 10px 0 0; font-size: 22px; line-height: 1.3; font-weight: 700; max-width: 24ch; min-height: 2.6em">{{ titolo }}</p>
+<a href="{{ dove }}" onClick="{{ contaMese }}" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; margin-top: 12px; border-radius: 999px; background: #FFC71F; color: #0F0F11; font-weight: 700; font-size: 20px; text-decoration: none">{{ azione }}</a>
+</div>
+<div style="flex: 2 1 480px; min-width: 0">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2px, 0.6cqi, 8px)">
+<sc-for list="{{ mesi }}" as="m" hint-placeholder-count="12"><button type="button" onClick="{{ m.scegli }}" aria-label="{{ m.nome }}" aria-pressed="{{ m.attivo }}" style="min-width: 0; min-height: 52px; padding: 0; border: 0; border-radius: 12px; background: {{ m.sf }}; color: {{ m.tx }}; font: inherit; font-weight: 700; font-size: clamp(15px, 1.5cqi, 19px); cursor: pointer">{{ m.sigla }}</button></sc-for>
+</div>
+<div style="display: grid; gap: 8px; margin-top: 14px">
+<sc-for list="{{ righe }}" as="r" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2px, 0.6cqi, 8px)"><span style="grid-column: {{ r.da }} / {{ r.a }}; grid-row: 1; background: {{ r.colore }}; border-radius: 9px; height: 34px"></span><span style="display: {{ r.v2 }}; grid-column: 1 / 2; grid-row: 1; background: {{ r.colore }}; border-radius: 9px; height: 34px"></span><span style="grid-column: {{ r.lda }} / {{ r.la }}; grid-row: 1; align-self: center; justify-self: {{ r.lato }}; padding: 0 10px; font-weight: 700; font-size: 16px; white-space: nowrap; color: {{ r.tx }}">{{ r.nome }}</span></div></sc-for>
+</div>
+<p style="margin: 18px 0 0; font-size: 17px; color: #E8E8EA">{{ nota }}</p>
+</div>
+</section>
+<section id="prodotti" style="padding: clamp(48px, 7cqi, 96px) 5cqi">
+<h2 style="margin: 0; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5cqi, 58px); line-height: 1.07; letter-spacing: -0.015em; text-wrap: balance; color: inherit; max-width: none">Tre raccolti, un solo campo</h2>
+<div style="margin-top: clamp(24px, 3cqi, 40px); display: flex; flex-wrap: wrap; gap: 20px">
+<a href="limoni.html" style="position: relative; display: flex; align-items: flex-end; min-height: 640px; border-radius: 20px; overflow: hidden; color: #ffffff; text-decoration: none; flex: 1.25 1 460px; box-sizing: border-box">
+<img loading="lazy" src="assets/home-cassetta.webp" alt="Limoni in cassetta davanti all’Etna" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+<span style="position: relative; width: 100%; box-sizing: border-box; padding: 120px 26px 26px; background: linear-gradient(180deg, rgba(15,15,17,0), rgba(15,15,17,0.92) 60%)"><strong style="display: block; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1">Limoni</strong><span style="display: block; margin-top: 8px">Monachello, Nostrale e Femminello Zagara Bianca.</span></span></a>
+<div style="flex: 1 1 340px; min-width: 0; display: grid; gap: 20px"><a href="microgreen.html" style="position: relative; display: flex; align-items: flex-end; min-height: 310px; border-radius: 20px; overflow: hidden; color: #ffffff; text-decoration: none; ">
+<img loading="lazy" src="assets/home-ravanello.webp" alt="Microgreen di ravanello con i gambi rossi" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%">
+<span style="position: relative; width: 100%; box-sizing: border-box; padding: 120px 26px 26px; background: linear-gradient(180deg, rgba(15,15,17,0), rgba(15,15,17,0.92) 60%)"><strong style="display: block; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1">Microgreen</strong><span style="display: block; margin-top: 8px">Seminati quando ordini, tagliati il giorno del ritiro.</span></span></a><a href="zafferano.html" style="position: relative; display: flex; align-items: flex-end; min-height: 310px; border-radius: 20px; overflow: hidden; color: #ffffff; text-decoration: none; ">
+<img loading="lazy" src="assets/home-zafferano.webp" alt="Fiore di zafferano sulla terra lavica" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%">
+<span style="position: relative; width: 100%; box-sizing: border-box; padding: 120px 26px 26px; background: linear-gradient(180deg, rgba(15,15,17,0), rgba(15,15,17,0.92) 60%)"><strong style="display: block; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1">Zafferano</strong><span style="display: block; margin-top: 8px">Raccolta 2026 esaurita, si prenota la 2027.</span></span></a></div>
+</div>
+</section>
+<section id="adotta" style="padding: 0 5cqi clamp(48px, 7cqi, 96px)">
+<div style="display: flex; flex-wrap: wrap; border-radius: 22px; overflow: hidden; background: #FFC71F; color: #0F0F11">
+<img loading="lazy" src="assets/targhetta-appesa-3.webp" alt="Albero di limone con la targhetta appesa al tronco" style="flex: 1 1 320px; min-width: 0; width: 100%; min-height: 340px; max-height: 640px; object-fit: cover; display: block">
+<div style="flex: 1.3 1 420px; min-width: 0; box-sizing: border-box; padding: clamp(30px, 5cqi, 68px); display: grid; gap: 18px; align-content: center; justify-items: start">
+<h2 style="margin: 0; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5cqi, 58px); line-height: 1.07; letter-spacing: -0.015em; text-wrap: balance; color: inherit; max-width: none">Un albero sull’Etna con il nome che scegli tu</h2>
+<p style="margin: 0; font-size: 19px; max-width: 44ch">Per un anno la targhetta è la tua e i suoi limoni arrivano a casa. Da 30&nbsp;€ spedizione compresa, da 20&nbsp;€ a mano a Catania e Acireale. {{ liberi }}</p>
+<a href="adotta.html" onClick="{{ contaAdotta }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #0F0F11; color: #FFC71F; font-weight: 700; font-size: 19px; text-decoration: none">Scegli il tuo albero</a>
+</div></div></section>
+<section style="background: #0F0F11; color: #ffffff; padding: clamp(32px, 4.4cqi, 56px) 5cqi; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 26px 44px"><div><h3 style="margin: 0; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.2">Stasera mi scrivi</h3><p style="margin: 8px 0 0; color: #E8E8EA">Mi dici quanti chili e dove. Ti confermo prezzo e giorno.</p></div><div><h3 style="margin: 0; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.2">Domattina raccolgo</h3><p style="margin: 8px 0 0; color: #E8E8EA">A mano, dai nostri 550 alberi.</p></div><div><h3 style="margin: 0; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.2">Poi arrivano da te</h3><p style="margin: 8px 0 0; color: #E8E8EA">Con il corriere in tutta Italia, o te li porto io a Catania e Acireale.</p></div></section>
+<section id="fondo" style="position: relative; min-height: clamp(520px, 50cqi, 680px); display: flex; align-items: flex-end; color: #ffffff; background: #0F0F11">
+<img loading="lazy" src="assets/home-tramonto.webp" alt="Tramonto rosa dietro il profilo dell’Etna" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,15,17,0) 18%, rgba(15,15,17,0.88) 70%, #0F0F11 100%)"></div>
+<div style="position: relative; padding: clamp(32px, 5cqi, 72px) 5cqi; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; width: 100%; box-sizing: border-box">
+<div style="flex: 1 1 480px; min-width: 0"><h2 style="margin: 0; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5cqi, 58px); line-height: 1.07; letter-spacing: -0.015em; text-wrap: balance; color: inherit; max-width: none">Il limoneto è di famiglia da tre generazioni</h2><p style="margin: 16px 0 0; font-size: 19px">Gli stessi filari, la stessa acqua, un impianto che ha più anni di me.</p></div>
+<a href="https://wa.me/393515286188" style="display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #FFC71F; color: #0F0F11; font-weight: 700; font-size: 19px; text-decoration: none">Scrivimi: 351 528 6188</a>
+</div></section>
+<footer style="background: #0F0F11; color: #E8E8EA; padding: 26px 5cqi 34px; font-size: 16px; line-height: 1.8">
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 0 26px; font-weight: 600"><a class="pie" href="mailto:superetnafood@gmail.com">superetnafood@gmail.com</a><a class="pie" href="https://www.instagram.com/superetnafood" target="_blank" rel="noopener">Instagram</a><a class="pie" href="https://www.facebook.com/superetnafood" target="_blank" rel="noopener">Facebook</a><a class="pie" href="privacy.html">Privacy</a><a class="pie" href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">Cookie policy</a><a class="pie preferenze-cookie" href="#">Preferenze cookie</a></p>
+<p style="margin: 8px 0 0">Super Etna Food — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · P.IVA 06189010876 · Si vende direttamente dal produttore</p>
+<p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione.</p>
+</footer>
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;mostraTabella&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sezioni della home&quot;},&quot;mostraStoria&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sezioni della home&quot;}}">
+<script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { nLiberi: 100 };
-  componentDidMount() {
-    const S = window.SEF; if (!S) return;
-    S.chiama('disponibili').then(r => { if (r && r.liberi != null) this.setState({ nLiberi: r.liberi }); }, () => {});
-  }
-  renderVals() {
-    return {
-      contaAdotta: () => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'home-box-adotta', title: 'Home: riquadro Adotta un limone', event: true }); } catch (e) {} },
-      nLiberi: this.state.nLiberi,
-      mostraTabella: this.props.mostraTabella ?? true,
-      mostraStoria: this.props.mostraStoria ?? true,
-    };
-  }
+constructor(p) {
+super(p);
+// Mese in corso; per provare un altro giorno: ?oggi=2027-01-10
+const q = /[?&]oggi=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
+this.oggi = q ? new Date(+q[1], q[2] - 1, +q[3], 12) : new Date();
+this.promo = this.oggi >= new Date(2026, 11, 30) && this.oggi < new Date(2027, 1, 1);
+this.state = { i: this.oggi.getMonth(), menu: false, liberi: null };
+}
+componentDidMount() {
+const S = window.SEF; if (!S) return;
+S.chiama('disponibili').then(r => { if (r && r.liberi != null) this.setState({ liberi: r.liberi }); }, () => {});
+}
+renderVals() {
+const D = [["Gennaio", "Limoni a 1 € al kg, più spedizione", "Yellow Month: fino al 31 gennaio, con il calendario 2027 in regalo.", "Ordina una cassetta", "assets/home-etna-filari.webp", "Filari del limoneto con l’Etna innevato"], ["Febbraio", "Partono i limoni degli alberi adottati", "È una delle tre finestre di consegna delle adozioni.", "Chiedimi un albero", "assets/home-etna-sereno.webp", "Limoneto con l’Etna"], ["Marzo", "Ancora consegne per chi ha adottato", "Intanto si prepara il Bianchetto.", "Chiedimi un albero", "assets/home-etna-sereno.webp", "Limoneto con l’Etna"], ["Aprile", "Comincia il Bianchetto", "La raccolta va avanti fino a giugno.", "Prenota il Bianchetto", "assets/home-zagara.webp", "Limone e fiore di zagara sul ramo"], ["Maggio", "Bianchetto in piena raccolta", "In cassette da 5, 10 o 20 kg.", "Ordina il Bianchetto", "assets/home-cassetta-alto.webp", "Cassetta di limoni vista dall’alto"], ["Giugno", "Ultimo mese di Bianchetto", "Poi gli alberi si preparano all’estate.", "Ordina il Bianchetto", "assets/home-cassetta-alto.webp", "Cassetta di limoni vista dall’alto"], ["Luglio", "Limoni in pausa, avanti i microgreen", "Il Verdello sta ingrossando: arriva ad agosto.", "Ordina i microgreen", "assets/home-microgreen-serra.webp", "Vassoi di microgreen in serra"], ["Agosto", "È il momento del Verdello", "Il limone dell’estate, fino a settembre.", "Ordina il Verdello", "assets/home-zagara.webp", "Limone verde sul ramo"], ["Settembre", "Ultimo mese di Verdello", "Partono anche i limoni degli alberi adottati.", "Ordina il Verdello", "assets/home-etna-sereno.webp", "Limoneto con l’Etna"], ["Ottobre", "Arriva il Primofiore", "La raccolta va avanti fino a gennaio.", "Ordina il Primofiore", "assets/home-etna-sereno.webp", "Limoneto con l’Etna"], ["Novembre", "Primofiore in piena raccolta", "In cassette da 5, 10 o 20 kg.", "Ordina il Primofiore", "assets/home-cassetta.webp", "Limoni in cassetta davanti all’Etna"], ["Dicembre", "È tempo di Primofiore", "Partono anche i limoni degli alberi adottati.", "Ordina il Primofiore", "assets/home-cassetta.webp", "Limoni in cassetta davanti all’Etna"]];
+
+// Finita la promozione, gennaio torna un mese di Primofiore
+if (this.oggi >= new Date(2027, 1, 1)) D[0] = ['Gennaio', 'Ultimo mese di Primofiore', '', 'Ordina il Primofiore', D[0][4], D[0][5]];
+const i = this.state.i, d = D[i];
+const righe = [
+{ v2: 'none', nome: 'Bianchetto', da: 4, a: 7, lda: 7, la: 13, lato: 'start', colore: '#FFC71F', tx: '#ffffff' },
+{ v2: 'none', nome: 'Verdello', da: 8, a: 10, lda: 10, la: 13, lato: 'start', colore: '#FFC71F', tx: '#ffffff' },
+{ v2: 'block', nome: 'Primofiore', da: 10, a: 13, lda: 4, la: 10, lato: 'end', colore: '#FFC71F', tx: '#ffffff' },
+{ v2: 'none', nome: 'Microgreen, tutto l’anno', da: 1, a: 13, lda: 1, la: 13, lato: 'start', colore: '#1F47B5', tx: '#ffffff' }
+];
+
+
+const wa = t => 'https://wa.me/393515286188?text=' + encodeURIComponent(t);
+const conta = (path, title) => () => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+const adozione = i === 1 || i === 2;
+return { mese: d[0], prep: 'AO'.includes(d[0][0]) ? 'Cosa trovi ad' : 'Cosa trovi a', titolo: d[1], azione: adozione ? 'Adotta un albero' : d[3], foto: d[4], alt: d[5], righe,
+dove: adozione ? 'adotta.html' : (i === 0 && this.promo) ? 'yellow-month.html' : wa('Ciao Antonio! ' + (i === 6 ? 'Vorrei ordinare i microgreen.' : i === 0 && this.oggi < new Date(2027, 1, 1) ? 'Vorrei una cassetta di limoni a gennaio.' : 'Vorrei ordinare i limoni: ' + (i >= 9 || i === 0 ? 'Primofiore' : i < 6 ? 'Bianchetto' : 'Verdello') + '.') + '\nQuanti kg: \nDove: '),
+contaMese: conta('home-mese-' + (i + 1), 'Home: pulsante di ' + d[0]), contaAdotta: conta('home-box-adotta', 'Home: riquadro Adotta un limone'), contaPromo: conta('home-yellow-month', 'Home: striscia Yellow Month'),
+nota: i === 0 && this.oggi < new Date(2027, 1, 1) ? 'Spedite in tutta Italia: 4,5 o 9 kg. A mano a Catania e Acireale: 5 o 10 kg.' : 'Limoni in cassette da 5, 10 o 20 kg. Il prezzo te lo scrivo in chat, prima di raccogliere.',
+promo: this.promo, liberi: this.state.liberi ? 'Alberi ancora liberi: ' + this.state.liberi + '.' : '',
+menu: this.state.menu, etMenu: this.state.menu ? 'Chiudi' : 'Menu', clMenu: this.state.menu ? 'aperto' : '', apriMenu: () => this.setState({ menu: !this.state.menu }),
+mesi: D.map((x, n) => ({ nome: x[0], sigla: x[0].slice(0, 1), attivo: n === i, sf: n === i ? '#FFC71F' : '#2B2B31', tx: n === i ? '#0F0F11' : '#ffffff', scegli: () => this.setState({ i: n }) })) };
+}
 }
 </script>
 </body>
