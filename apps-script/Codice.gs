@@ -24,7 +24,8 @@ const PREZZI = {
   oro:     { nome: "Il tuo albero sull'Etna · oro", targa: 'oro',     italia: 130, catania: 80 }
 };
 // Yellow Month: cassette di limoni pagate online. Anche qui il prezzo vero lo decide questo file.
-const CASSETTE = { '4,5': { italia: 12.99, catania: 4.5 }, '9': { italia: 19.59, catania: 9 } };
+// A mano (Catania e Acireale) la cassetta è piena: 5 e 10 kg. Spedita pesa meno, per restare nelle fasce del corriere.
+const CASSETTE = { '4,5': { italia: 12.99, catania: 5, aMano: '5' }, '9': { italia: 19.59, catania: 10, aMano: '10' } };
 const YELLOW = { dal: '2027-01-08', al: '2027-01-31', calendario: 'https://www.superetnafood.it/regali/calendario-2027-08a758c2.pdf', gioco: 'https://darkaron.github.io/limoneto-gioco/battaglia/?codice=' };
 const CODICI_YELLOW = ''; // i 20 codici del gioco, separati da spazi: solo nella copia incollata su Google, mai su GitHub
 const ORE_PRENOTAZIONE = 6; // un albero scelto ma non pagato torna libero dopo queste ore
@@ -558,7 +559,7 @@ function esegui(p) {
         consegna = 'Spedizione: ' + via + ', ' + cap + ' ' + citta + (prov ? ' (' + prov + ')' : '') + (presso ? ' · ' + presso : '');
       } else { const note = t('note', 200); consegna = (p.luogo === 'Acireale' ? 'Consegna a mano ad Acireale' : 'Consegna a mano a Catania') + (note ? ' — ' + note : ''); }
       const id = Utilities.getUuid(), importo = CASSETTE[k][zona].toFixed(2);
-      scrivi('Cassette', { id: id, creataIl: oggi(), nome: nome, email: email, telefono: tel, cassetta: k, zona: zona, consegna: consegna, importo: importo, pagamento: 'attesa' });
+      scrivi('Cassette', { id: id, creataIl: oggi(), nome: nome, email: email, telefono: tel, cassetta: zona === 'catania' ? CASSETTE[k].aMano : k, zona: zona, consegna: consegna, importo: importo, pagamento: 'attesa' });
       cache.put('ordini-ora', String(quanti + 1), 3600);
       return { id: id, importo: importo };
     }
