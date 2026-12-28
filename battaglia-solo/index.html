@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Battaglia di agrumi, da solo — Super Etna Food</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Limoni contro arance, versione per un giocatore.">
+<meta name="theme-color" content="#0f8a3c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Battaglia">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="stylesheet" href="stile.css?v=1">
+</head>
+<body class="inmenu">
+<div id="sfondo"><i class="a"></i><i class="z"></i><i class="l"></i></div>
+<video id="video" playsinline muted autoplay></video>
+<canvas id="scena"></canvas>
+<canvas id="macchie"></canvas>
+<div id="dolore"></div>
+
+<div id="hud">
+  <div id="alto">
+    <div class="gioc io" id="pIo"><img class="ritratto" id="fIo" alt=""><div><div class="nome">Tu</div><div class="vita"><u id="scIo"></u><i id="vitaIo"></i></div><div class="stelle" id="stIo"><s></s><s></s></div></div></div>
+    <div id="centro" class="num"></div>
+    <div class="gioc lui" id="pLui"><img class="ritratto" id="fLui" alt=""><div><div class="nome" id="nomeLui"></div><div class="vita"><u id="scLui"></u><i id="vitaLui"></i></div><div class="stelle" id="stLui"><s></s><s></s></div></div></div>
+    <div id="ondata" class="num"></div>
+  </div>
+  <button id="esci" aria-label="Esci dalla partita">×</button>
+  <div id="mirino"><svg viewBox="0 0 96 96" fill="none" stroke-linecap="round"><g class="f"><circle cx="48" cy="48" r="28"/><path d="M48 8v18M48 70v18M8 48h18M70 48h18"/><path d="M48 48h.1"/></g><g class="s"><circle cx="48" cy="48" r="28"/><path d="M48 8v18M48 70v18M8 48h18M70 48h18"/><path d="M48 48h.1"/></g></svg></div>
+  <div id="fila"><b></b>di fila!</div>
+  <div id="avviso" role="status"></div>
+  <div id="conto"></div>
+  <svg id="sx" class="lato" viewBox="0 0 52 68"><path fill="currentColor" stroke="#0b2415" stroke-width="10" stroke-linejoin="round" d="M8 34 44 9v50z"/><path fill="currentColor" stroke="#fff" stroke-width="4" stroke-linejoin="round" d="M8 34 44 9v50z"/></svg>
+  <svg id="dx" class="lato" viewBox="0 0 52 68"><path fill="currentColor" stroke="#0b2415" stroke-width="10" stroke-linejoin="round" d="M8 34 44 9v50z"/><path fill="currentColor" stroke="#fff" stroke-width="4" stroke-linejoin="round" d="M8 34 44 9v50z"/></svg>
+  <div id="basso">
+    <button id="ricarica" aria-label="Ricarica"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 20a13 13 0 1 1-4-9.500"/><path d="M31 3v9h-9"/></svg></button>
+    <button id="spara" aria-label="Tira"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="var(--mio)" stroke="#0b2415" stroke-width="6"/><circle cx="70" cy="70" r="56" fill="#fffbe6"/><g id="spicchi"><path d="M75.0 58.0L73.5 20.1A50 50 0 0 1 102.8 32.3Z"/><path d="M82.0 65.0L107.7 37.2A50 50 0 0 1 119.9 66.5Z"/><path d="M82.0 75.0L119.9 73.5A50 50 0 0 1 107.7 102.8Z"/><path d="M75.0 82.0L102.8 107.7A50 50 0 0 1 73.5 119.9Z"/><path d="M65.0 82.0L66.5 119.9A50 50 0 0 1 37.2 107.7Z"/><path d="M58.0 75.0L32.3 102.8A50 50 0 0 1 20.1 73.5Z"/><path d="M58.0 65.0L20.1 66.5A50 50 0 0 1 32.3 37.2Z"/><path d="M65.0 58.0L37.2 32.3A50 50 0 0 1 66.5 20.1Z"/></g></svg><b>TIRA</b></button>
+  </div>
+</div>
+
+<section class="schermo su" id="menu">
+  <h1 id="titolo">Battaglia<span>di agrumi</span></h1>
+  <div id="palco"><img id="logo" src="logo.png" alt="SuperEtnaFood, azienda agricola etnea"></div>
+  <div class="giu">
+    <button class="giallo grande" id="bOnde"><svg viewBox="0 0 52 52" fill="#fff" stroke="#0b2415" stroke-width="4" stroke-linecap="round"><circle cx="26" cy="26" r="16"/><circle cx="26" cy="26" r="6" fill="#ff3b30"/><path d="M26 3v10M26 39v10M3 26h10M39 26h10"/></svg><span>Resisti alle ondate<small id="record"></small></span></button>
+    <button class="arancio grande" id="bCap"><svg viewBox="0 0 52 52" fill="#fff" stroke="#0b2415" stroke-width="4" stroke-linejoin="round"><path fill="#ffdc2e" d="M7 41 4 15l12 9L26 8l10 16 12-9-3 26z"/><path d="M7 41h38"/></svg><span>Sfida il Capitano<small id="vittorie"></small></span></button>
+    <button class="piccolo" id="bCome">Come si gioca</button>
+    <a href="../">Vai al sito di Super Etna Food</a>
+  </div>
+</section>
+
+<section class="schermo pieno" id="scelta">
+  <h2 id="scTitolo"></h2>
+  <div class="coppia scelte"><button class="giallo" data-frutto="limone"><img class="ritratto" data-f="limone" alt="">Limoni</button><button class="arancio" data-frutto="arancia"><img class="ritratto" data-f="arancia" alt="">Arance</button></div>
+  <div class="tre"><button class="piccolo" data-livello="facile">Facile</button><button class="piccolo" data-livello="medio">Medio</button><button class="piccolo" data-livello="difficile">Difficile</button></div>
+  <div class="coppia"><button class="piccolo" data-posto="casa">In casa mia<small>con la fotocamera</small></button><button class="piccolo" data-posto="limoneto">Nel limoneto<small>davanti all'Etna</small></button></div>
+  <button class="lime" id="bVia">Gioca!</button>
+  <button class="piccolo" data-vai="menu">Indietro</button>
+</section>
+
+<section class="schermo pieno" id="come">
+  <h2>Come si gioca</h2>
+  <ul>
+    <li>Punta il telefono verso i nemici e tieni premuto Tira. Senza sensori trascina il dito; al computer muovi il mouse e clicca.</li>
+    <li>Ogni spicchio del pulsante è un colpo. Finiti gli 8, si ricarica da solo.</li>
+    <li>Ti tirano addosso? Colpisci il frutto in volo prima che arrivi.</li>
+    <li>Il bicchiere di spremuta ridà vita: colpiscilo.</li>
+    <li>Ondate: la prossima parte solo quando le hai eliminate tutte.</li>
+    <li>Capitano: si ripara dietro le casse. Aspetta che spunti e mira al centro della faccia. Vince chi fa 2 round.</li>
+    <li>I nemici restano davanti a dove guardi al "Via!". Gioca in uno spazio libero.</li>
+  </ul>
+  <button class="giallo" data-vai="menu">Ho capito</button>
+</section>
+
+<section class="schermo pieno" id="prep">
+  <div class="duo"><img class="ritratto" data-f="limone" alt=""><img class="ritratto" data-f="arancia" alt=""></div><h2>Preparo la battaglia</h2><p>Se il telefono chiede fotocamera e movimento, tocca Consenti.</p>
+</section>
+
+<section class="schermo pieno" id="fine">
+  <img id="fineF" alt="">
+  <h1 id="fineT"></h1><p id="fineP"></p>
+  <div class="dati"><div><b id="d1"></b><span id="e1"></span></div><div><b id="d2"></b><span id="e2"></span></div><div><b id="d3"></b><span id="e3"></span></div></div>
+  <button class="giallo" id="bAncora">Rivincita</button>
+  <button class="piccolo" id="bMenu">Torna al menu</button>
+</section>
+
+<script>
+// Se qualcosa non parte, lo dice sullo schermo invece di lasciare i pulsanti muti.
+function guasto(t){var m=document.querySelector('#menu .giu');if(!m||document.getElementById('guasto'))return;var p=document.createElement('p');p.id='guasto';p.textContent=t;m.prepend(p)}
+(function(){var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))guasto('Questo browser non ha la grafica 3D (WebGL) attiva, quindi il gioco non parte.')})();
+addEventListener('error',function(e){guasto('Il gioco non è partito: '+(e.message||('file mancante '+((e.target&&(e.target.src||e.target.href))||''))))},true);
+</script>
+<script src="libs/three.min.js"></script>
+<script src="mondo.js?v=1"></script>
+<script src="suoni.js?v=1"></script>
+<script src="gioco.js?v=1"></script>
+</body>
+</html>
