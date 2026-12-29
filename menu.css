@@ -14,8 +14,8 @@
 .menu nav a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 16px;box-sizing:border-box;border-radius:10px;background:#1F47B5;color:#fff;text-decoration:none}
 .menu nav a:hover{background:#2C58CF;opacity:1}
 .menu nav a[aria-current]{background:#FFC71F;color:#0F0F11}
-.menu nav a.wa{min-height:52px;margin-top:4px;border-radius:999px;background:#1F6B33;font-size:18px}
-.menu nav a.wa:hover{background:#278541}
+.menu nav a.wa{min-height:52px;margin-top:4px;border-radius:999px;background:#25D366;color:#0B2E10;font-size:18px}
+.menu nav a.wa:hover{background:#4BE083}
 .menu .nav-glyph-tag{width:26px;height:16px;border-radius:3px;background:linear-gradient(#FFE58A,#F2B90E);box-shadow:inset 0 0 0 2px #B07A10}
 .menu .nav-glyph-tag .ln{left:6px;width:14px;height:2px;background:#6B4708}
 .menu nav a[aria-current] .nav-glyph-lemon{background:#B97A00}.menu nav a[aria-current] .nav-glyph-lock{filter:drop-shadow(0 0 1px #0F0F11)}

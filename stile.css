@@ -45,6 +45,7 @@ figure{margin:0}figcaption{margin-top:10px;font-size:16px;line-height:1.45;font-
 .bot{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:999px;background:var(--giallo);color:var(--nero);font-weight:700;font-size:19px;text-decoration:none;box-sizing:border-box;text-align:center}
 .bot:hover{background:#FFD75A;color:var(--nero)}
 .bot.n{background:var(--nero);color:var(--giallo)}.bot.n:hover{background:#2A2A2F}
+a.bot[href*="wa.me"]{background:#25D366;color:#0B2E10}a.bot[href*="wa.me"]:hover{background:#4BE083}
 .bot.b{background:#fff;color:var(--nero)}.bot.b:hover{background:#EEF2FC}
 .varieta{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}
 .varieta li{padding:18px 0;border-top:2px solid rgba(255,255,255,.28)}
