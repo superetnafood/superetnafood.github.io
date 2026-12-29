@@ -14,7 +14,7 @@ img{max-width:100%}
 /* apertura con foto e pietra */
 .apre{position:relative;background:var(--blu);color:#fff;min-height:clamp(760px,66vw,960px);overflow:hidden}
 .apre>.foto{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - 330px);object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 62%);mask-image:linear-gradient(180deg,transparent 8%,#000 62%)}
-.roccia{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,10vw,140px);display:block}
+.sfuma{position:absolute;left:0;right:0;bottom:-1px;height:clamp(180px,25vw,450px);background:linear-gradient(180deg,transparent,rgba(15,15,17,.45) 40%,rgba(15,15,17,.86) 72%,#0F0F11)}
 .apre .detto{position:relative;padding:clamp(8px,1.4vw,22px) var(--g) 0;text-align:center}
 .apre h1{margin:0 auto;font-family:var(--tit);font-weight:400;font-size:clamp(39px,6.7vw,92px);line-height:1.02;letter-spacing:-.025em;max-width:12.5em;text-wrap:balance}
 .apre .detto p{margin:20px auto 0;font-size:20px;line-height:1.45;font-weight:600;max-width:46ch;text-wrap:balance}
