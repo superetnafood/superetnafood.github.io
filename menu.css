@@ -1,0 +1,51 @@
+/* Menu in alto a destra: pulsante giallo, pannello nero, targhe blu */
+.apri-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.testata{flex-wrap:nowrap!important}
+.menu{position:relative;flex:none;margin-left:auto}
+.menu .apri{display:flex;flex-direction:column;justify-content:center;gap:6px;width:56px;height:56px;padding:14px;box-sizing:border-box;border-radius:14px;background:#FFC71F;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.menu .apri span{display:block;height:3px;border-radius:2px;background:#0F0F11;transition:transform .2s,opacity .2s}
+.apri-in:checked+.apri span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.apri-in:checked+.apri span:nth-child(2){opacity:0}
+.apri-in:checked+.apri span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.apri-in:focus-visible+.apri{outline:3px solid #fff;outline-offset:3px}
+.scura .menu .apri{background:#0F0F11}.scura .menu .apri span{background:#FFC71F}
+.menu nav{display:none;position:absolute;right:0;top:66px;z-index:60;width:min(300px,calc(100vw - 32px));box-sizing:border-box;padding:10px;border-radius:18px;background:#0F0F11;box-shadow:0 18px 44px rgba(0,0,0,.4);font:600 20px/1.2 'Instrument Sans',Arial,sans-serif}
+.apri-in:checked~nav{display:grid;gap:6px}
+.menu nav a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 16px;box-sizing:border-box;border-radius:10px;background:#1F47B5;color:#fff;text-decoration:none}
+.menu nav a:hover{background:#2C58CF;opacity:1}
+.menu nav a[aria-current]{background:#FFC71F;color:#0F0F11}
+.menu nav a.wa{min-height:52px;margin-top:4px;border-radius:999px;background:#1F6B33;font-size:18px}
+.menu nav a.wa:hover{background:#278541}
+.menu .nav-glyph-tag{width:26px;height:16px;border-radius:3px;background:linear-gradient(#FFE58A,#F2B90E);box-shadow:inset 0 0 0 2px #B07A10}
+.menu .nav-glyph-tag .ln{left:6px;width:14px;height:2px;background:#6B4708}
+.menu nav a[aria-current] .nav-glyph-lemon{background:#B97A00}.menu nav a[aria-current] .nav-glyph-lock{filter:drop-shadow(0 0 1px #0F0F11)}
+@media(max-width:960px){.menu .apri{width:52px;height:52px;padding:12px}.menu nav{top:62px}}
+@media(prefers-reduced-motion:reduce){.menu .apri span{transition:none}}
+.nav-glyph { display: block; position: relative; flex: 0 0 auto; }
+.nav-glyph i { position: absolute; display: block; }
+.nav-glyph-lemon { width: 28px; height: 19px; background: linear-gradient(160deg, #FFE58A 0%, #FFD84D 45%, #F2B90E 100%); clip-path: path('M 0,9.5 C 1,3.5 6,0 14,0 C 22,0 27,3.5 28,9.5 C 27,15.5 22,19 14,19 C 6,19 1,15.5 0,9.5 Z'); }
+.nav-glyph-sprout { width: 34px; height: 22px; }
+.nav-glyph-sprout .st1 { left: 6px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
+.nav-glyph-sprout .st2 { left: 12px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
+.nav-glyph-sprout .st3 { left: 18px; bottom: 6px; width: 2px; height: 8px; background: #E86A93; }
+.nav-glyph-sprout .st4 { left: 24px; bottom: 6px; width: 2px; height: 8px; background: #F2A0BC; }
+.nav-glyph-sprout .mass { left: 1px; top: 0; width: 32px; height: 11px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: linear-gradient(#8FCC63, #4E8B3A); }
+.nav-glyph-sprout .tuft-l { left: 5px; top: -2px; width: 9px; height: 7px; border-radius: 50%; background: #9AD46E; }
+.nav-glyph-sprout .tuft-r { left: 19px; top: -1px; width: 8px; height: 6px; border-radius: 50%; background: #7FBF5A; }
+.nav-glyph-sprout .tray { left: 2px; bottom: 0; width: 30px; height: 6px; border-radius: 1px 1px 3px 3px; background: linear-gradient(#8E5F3E, #5C3A22); }
+.nav-glyph-crocus { width: 26px; height: 17px; }
+.nav-glyph-crocus .pt { bottom: 0; width: 9px; height: 14px; border-radius: 50% 50% 42% 42%; background: #B983D8; }
+.nav-glyph-crocus .pt-l { left: 0; transform: rotate(-24deg); }
+.nav-glyph-crocus .pt-c { left: 8.5px; }
+.nav-glyph-crocus .pt-r { right: 0; transform: rotate(24deg); }
+.nav-glyph-crocus .st { top: 0; width: 2px; height: 7px; border-radius: 1px; background: #E2622A; }
+.nav-glyph-crocus .st-l { left: 9px; transform: rotate(-26deg); }
+.nav-glyph-crocus .st-c { left: 12.5px; }
+.nav-glyph-crocus .st-r { left: 16px; transform: rotate(26deg); }
+.nav-glyph-leaf { width: 28px; height: 14px; }
+.nav-glyph-leaf .lf { top: 0; width: 15px; height: 10px; border-radius: 100% 0 100% 0; background: #7FBF5A; }
+.nav-glyph-leaf .lf-l { left: 0; transform: rotate(-8deg); }
+.nav-glyph-leaf .lf-r { right: 0; transform: rotate(172deg); background: #5F9E3E; }
+.nav-glyph-lock { width: 16px; height: 18px; }
+.nav-glyph-lock .sh { left: 3px; top: 0; width: 10px; height: 10px; box-sizing: border-box; border: 2.5px solid #FFD84D; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.nav-glyph-lock .bd { left: 0; bottom: 0; width: 16px; height: 10px; border-radius: 2px; background: linear-gradient(#FFE58A, #F2B90E); }

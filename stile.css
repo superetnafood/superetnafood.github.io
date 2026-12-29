@@ -9,18 +9,8 @@ img{max-width:100%}
 .testata a{color:inherit;text-decoration:none}
 .marchio{display:flex;align-items:center;gap:14px;font-family:var(--tit);font-size:22px;line-height:1.2}
 .marchio img{width:68px;height:68px;border-radius:50%;display:block}
-.testata nav{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:600;font-size:18px}
-.testata nav a{min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent;box-sizing:border-box}
-.testata nav a[aria-current]{border-color:var(--giallo)}
-.testata nav a:hover{border-color:currentColor}
-.testata .apri-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.testata .apri{display:none;flex:none;align-items:center;min-height:48px;padding:0 17px;border-radius:999px;background:var(--giallo);color:var(--nero);font-weight:700;font-size:17px;cursor:pointer}
-.testata .apri::before{content:'Menu'}
-.testata .apri-in:checked+.apri::before{content:'Chiudi'}
-.testata .apri-in:focus-visible+.apri{outline:3px solid #fff;outline-offset:3px}
 .testata.scura{color:var(--nero)}
-.testata.scura .apri{background:var(--nero);color:var(--giallo)}
-@media(max-width:960px){.testata{flex-wrap:nowrap;gap:12px}.testata .apri{display:flex}.testata nav{display:none}.testata .apri-in:checked~nav{display:grid;position:absolute;left:var(--g);right:var(--g);top:100%;gap:0;background:var(--nero);color:#fff;border-radius:18px;padding:10px 22px;box-shadow:0 18px 44px rgba(0,0,0,.35);font-size:21px}.testata nav a{min-height:54px}.marchio{font-size:20px;gap:10px}.marchio img{width:58px;height:58px}}
+@media(max-width:960px){.testata{gap:12px}.marchio{font-size:20px;gap:10px}.marchio img{width:58px;height:58px}}
 /* apertura con foto e pietra */
 .apre{position:relative;background:var(--blu);color:#fff;min-height:clamp(760px,66vw,960px);overflow:hidden}
 .apre>.foto{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - 330px);object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 62%);mask-image:linear-gradient(180deg,transparent 8%,#000 62%)}

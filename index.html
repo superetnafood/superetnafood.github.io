@@ -38,6 +38,7 @@
 </script>
 <script src="consenso.js"></script>
 <link rel="stylesheet" href="fonts/caratteri.css">
+<link rel="stylesheet" href="menu.css">
 <style>
 :root{--g:max(5cqi,calc((100cqi - 1360px)/2))}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -47,11 +48,8 @@ a{color:inherit}a:hover{opacity:.85}
 .testata{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding:20px var(--g);color:#fff}
 .marchio{display:flex;align-items:center;gap:14px;text-decoration:none;font-family:'Caprasimo',Georgia,serif;font-size:22px}
 .marchio img{width:68px;height:68px;border-radius:50%;display:block}
-.testata nav{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:600}
-.testata nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
-.apri{display:none;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#FFC71F;color:#0F0F11;font:700 17px 'Instrument Sans',Arial,sans-serif;cursor:pointer}
 .pie{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:960px){.testata{flex-wrap:nowrap;gap:12px}.apri{display:block;flex:none;padding:0 17px}.testata nav{display:none}.testata nav.aperto{display:grid;position:absolute;left:var(--g);right:var(--g);top:100%;gap:0;background:#0F0F11;border-radius:18px;padding:10px 22px;box-shadow:0 18px 44px rgba(0,0,0,.35);font-size:21px}.testata nav.aperto a{min-height:54px}.marchio{font-size:20px;gap:10px}.marchio img{width:58px;height:58px}}
+@media(max-width:960px){.testata{gap:12px}.marchio{font-size:20px;gap:10px}.marchio img{width:58px;height:58px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </helmet>
@@ -65,8 +63,7 @@ a{color:inherit}a:hover{opacity:.85}
 </svg>
 <header class="testata">
 <a href="#su" class="marchio"><img src="assets/logo-round.webp" alt="" width="68" height="68">Super Etna Food</a>
-<button type="button" class="apri" onClick="{{ apriMenu }}" aria-expanded="{{ menu }}" aria-controls="menu">{{ etMenu }}</button>
-<nav id="menu" class="{{ clMenu }}" aria-label="Pagine del sito"><a href="limoni.html">Limoni</a><a href="microgreen.html">Microgreen</a><a href="zafferano.html">Zafferano</a><a href="chi-siamo.html">Il fondo</a><a href="adotta.html">Adotta</a><a href="area-riservata.html">Area riservata</a></nav>
+<div class="menu"><input type="checkbox" id="apri-menu" class="apri-in" aria-label="Apri o chiudi il menu"><label for="apri-menu" class="apri"><span></span><span></span><span></span></label><nav aria-label="Pagine del sito"><a href="limoni.html"><span>Limoni</span><span class="nav-glyph nav-glyph-lemon"></span></a><a href="microgreen.html"><span>Microgreen</span><span class="nav-glyph nav-glyph-sprout"><i class="st1"></i><i class="st2"></i><i class="st3"></i><i class="st4"></i><i class="mass"></i><i class="tuft-l"></i><i class="tuft-r"></i><i class="tray"></i></span></a><a href="zafferano.html"><span>Zafferano</span><span class="nav-glyph nav-glyph-crocus"><i class="pt pt-l"></i><i class="pt pt-c"></i><i class="pt pt-r"></i><i class="st st-l"></i><i class="st st-c"></i><i class="st st-r"></i></span></a><a href="chi-siamo.html"><span>Il fondo</span><span class="nav-glyph nav-glyph-leaf"><i class="lf lf-l"></i><i class="lf lf-r"></i></span></a><a href="adotta.html"><span>Adotta</span><span class="nav-glyph nav-glyph-tag"><i class="ln" style="top:5px"></i><i class="ln" style="top:9px"></i></span></a><a href="area-riservata.html"><span>Area riservata</span><span class="nav-glyph nav-glyph-lock"><i class="sh"></i><i class="bd"></i></span></a><a class="wa" href="https://wa.me/393515286188" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></nav></div>
 </header>
 <div style="position: relative; padding: clamp(10px, 1.6cqi, 24px) var(--g) 0; text-align: center">
 <h1 style="margin: 0 auto; font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: clamp(43px, 8.1cqi, 108px); line-height: 1; letter-spacing: -0.025em; max-width: 11.5em; text-wrap: balance">Limoni che maturano sulla pietra nera</h1>
@@ -129,7 +126,7 @@ super(p);
 const q = /[?&]oggi=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
 this.oggi = q ? new Date(+q[1], q[2] - 1, +q[3], 12) : new Date();
 this.promo = this.oggi >= new Date(2026, 11, 30) && this.oggi < new Date(2027, 1, 1);
-this.state = { i: this.oggi.getMonth(), menu: false, liberi: null };
+this.state = { i: this.oggi.getMonth(), liberi: null };
 }
 componentDidMount() {
 const S = window.SEF; if (!S) return;
@@ -150,7 +147,6 @@ dove: adozione ? 'adotta.html' : (i === 0 && this.promo) ? 'yellow-month.html' :
 contaMese: conta('home-mese-' + (i + 1), 'Home: pulsante di ' + d[0]), contaAdotta: conta('home-box-adotta', 'Home: riquadro Adotta un limone'), contaPromo: conta('home-yellow-month', 'Home: striscia Yellow Month'),
 nota: i === 0 && this.oggi < new Date(2027, 1, 1) ? 'Spedite in tutta Italia: 4,5 o 9 kg. A mano a Catania e Acireale: 5 o 10 kg.' : 'Limoni in cassette da 5, 10 o 20 kg. Il prezzo te lo scrivo in chat, prima di raccogliere.',
 promo: this.promo, liberi: this.state.liberi ? 'Alberi ancora liberi: ' + this.state.liberi + '.' : '',
-menu: this.state.menu, etMenu: this.state.menu ? 'Chiudi' : 'Menu', clMenu: this.state.menu ? 'aperto' : '', apriMenu: () => this.setState({ menu: !this.state.menu }),
 mesi: D.map((x, n) => { const on = n === i; return { nome: x[0], sigla: x[0].slice(0, 3), attivo: on, giu: n % 2 ? '10px' : '-6px', sf: on ? '#FFC71F' : (n % 2 ? '#1F6B33' : '#2A7D3C'), tx: on ? '#0F0F11' : '#ffffff', linea: on ? '#FFE58A' : '#5FA95A', forma: on ? 'M6 46 C8 16 34 4 56 7 C74 9 84 20 89 32 C98 31 101 40 97 47 C93 53 88 51 86 51 C78 69 58 79 40 75 C20 72 6 62 6 46Z' : 'M3 74 C0 28 38 2 97 6 C101 54 62 86 3 74Z', vena: on ? 'M24 28 C32 20 42 17 52 18' : 'M3 74 C16 68 26 62 34 56', scegli: () => this.setState({ i: n }) }; }),
 stagioni: [['Bianchetto', 'aprile–giugno', 3, 5], ['Verdello', 'agosto–settembre', 7, 8], ['Primofiore', 'ottobre–gennaio', 9, 12], ['Microgreen', 'tutto l’anno', 0, 11]].map(r => { const on = (i >= r[2] && i <= r[3]) || i + 12 === r[3]; return { nome: r[0], quando: r[1], sf: on ? (r[0] === 'Microgreen' ? '#1F6B33' : '#FFC71F') : '#26262B', tx: on && r[0] !== 'Microgreen' ? '#0F0F11' : '#ffffff' }; }) };
 }
