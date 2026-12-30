@@ -8,7 +8,7 @@
     if (caricamento) return caricamento;
     caricamento = new Promise(function (ok, ko) {
       var s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      s.src = 'librerie/three-r128.min.js';
       s.onload = function () { ok(window.THREE); }; s.onerror = ko;
       document.head.appendChild(s);
     });

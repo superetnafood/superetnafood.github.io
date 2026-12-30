@@ -1,11 +1,11 @@
-const CACHE = 'limoneto-v219';
+const CACHE = 'limoneto-v220';
 const CORE = [
   './manifest.webmanifest',
   './icona-192.png',
   './icona-512.png',
   './assets/microgreen-sistema-v3.png',
   './mappa-3d.html',
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+  './librerie/three-r128.min.js'
 ];
 
 self.addEventListener('install', (e) => {

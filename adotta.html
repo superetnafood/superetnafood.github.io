@@ -62,6 +62,18 @@
 })();
 </script>
 <script src="consenso.js"></script>
+<script>
+/* La pagina si disegna dopo il caricamento: quando il link punta a una sezione (#condizioni), ci si arriva appena compare. */
+(function () {
+  var id = location.hash.slice(1), giri = 0;
+  if (id !== 'condizioni') return;
+  var t = setInterval(function () {
+    var e = document.getElementById(id);
+    if (e) { clearInterval(t); setTimeout(function () { e.scrollIntoView(); }, 300); }
+    else if (++giri > 80) clearInterval(t);
+  }, 100);
+})();
+</script>
 
 <link rel="stylesheet" href="fonts/caratteri.css">
 <link rel="stylesheet" href="stile.css">
@@ -207,7 +219,7 @@
   <section id="targhette" class="sez piena">
     <span style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #17552A">Foto vere dal limoneto</span>
     <h2 style="margin: 8px 0 0; font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -0.015em; color: #0F0F11; text-wrap: balance">Targhette già appese</h2>
-    <div class="scorri" style="margin-top: 20px">
+    <div class="scorri" tabIndex="0" role="region" aria-label="Foto delle targhette, scorri di lato" style="margin-top: 20px">
       <figure style="margin: 0; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, #1F6B33 8%, var(--color-bg))"><img src="assets/targhetta-appesa-1.webp" alt="Targhetta color oro appesa con un nastro verde al tronco di un limone" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
       <figure style="margin: 0; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, #1F6B33 8%, var(--color-bg))"><img src="assets/targhetta-appesa-2.webp" alt="Targhetta appesa con un nastro rosa a un ramo di limone" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
       <figure style="margin: 0; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, #1F6B33 8%, var(--color-bg))"><img src="assets/targhetta-appesa-3.webp" alt="Targhetta appesa con un nastro azzurro al tronco di un limone potato" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
@@ -235,7 +247,7 @@
         <img src="assets/targhetta-esempio-argento-v2.webp" alt="Targhetta col nome appesa all'albero, color argento" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1676 / 640; border-radius: 6px; box-shadow: 0 2px 4px rgba(40,18,8,0.2), 0 8px 20px rgba(40,18,8,0.16)">
         <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4A4440">{{ kgA }}</p>
         <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 16px; line-height: 1.45"><li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: baseline"><span aria-hidden="true" style="color: #1F6B33; font-weight: 700">✓</span><span><strong style="font-weight: 700">2 consegne</strong> nelle finestre che scegli</span></li><li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: baseline"><span aria-hidden="true" style="color: #1F6B33; font-weight: 700">✓</span><span><strong style="font-weight: 700">Un video per ogni raccolta</strong> dal suo albero</span></li></ul>
-        <a href="{{ hrefA }}" class="btn" style="width: 100%; min-height: 52px; justify-content: center; text-align: center; box-sizing: border-box; background: #FFC71F; color: #111111; border-color: #FFC71F; font-weight: 700; font-size: 17px; border-radius: 999px; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; text-decoration: none; margin-top: 4px" style-hover="background: #FFD75A; border-color: #FFD75A; color: #111111"><span>Adotta Argento · {{ pA }} €</span><span aria-hidden="true" style="font-family: Verdana, sans-serif; font-style: italic; font-weight: 700; letter-spacing: -0.02em"><span style="color: #003087">Pay</span><span style="color: #009CDE">Pal</span></span></a>
+        <a href="{{ hrefA }}" class="btn" style="width: 100%; min-height: 52px; justify-content: center; text-align: center; box-sizing: border-box; background: #FFC71F; color: #111111; border-color: #FFC71F; font-weight: 700; font-size: 17px; border-radius: 999px; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; text-decoration: none; margin-top: 4px" style-hover="background: #FFD75A; border-color: #FFD75A; color: #111111"><span>Adotta Argento · {{ pA }} €</span><span aria-hidden="true" style="font-family: Verdana, sans-serif; font-style: italic; font-weight: 700; letter-spacing: -0.02em"><span style="color: #003087">Pay</span><span style="color: #003087">Pal</span></span></a>
         
       </article>
       <article style="display: grid; gap: 12px; align-content: start; background: color-mix(in srgb, #FFC71F 14%, var(--color-bg)); border-radius: 18px; padding: 22px 18px">
@@ -243,7 +255,7 @@
         <img src="assets/targhetta-esempio-oro-v2.webp" alt="Targhetta col nome appesa all'albero, color oro" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1676 / 640; border-radius: 6px; box-shadow: 0 2px 4px rgba(40,18,8,0.2), 0 8px 20px rgba(40,18,8,0.16)">
         <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4A4440">{{ kgO }}</p>
         <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 16px; line-height: 1.45"><li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: baseline"><span aria-hidden="true" style="color: #1F6B33; font-weight: 700">✓</span><span><strong style="font-weight: 700">Targhetta e certificato a casa</strong>, in confezione regalo</span></li><li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: baseline"><span aria-hidden="true" style="color: #1F6B33; font-weight: 700">✓</span><span><strong style="font-weight: 700">Aggiornamenti mensili</strong> e, se vuoi, una giornata di raccolta</span></li></ul>
-        <a href="{{ hrefO }}" class="btn" style="width: 100%; min-height: 52px; justify-content: center; text-align: center; box-sizing: border-box; background: #FFC71F; color: #111111; border-color: #FFC71F; font-weight: 700; font-size: 17px; border-radius: 999px; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; text-decoration: none; margin-top: 4px" style-hover="background: #FFD75A; border-color: #FFD75A; color: #111111"><span>Adotta Oro · {{ pO }} €</span><span aria-hidden="true" style="font-family: Verdana, sans-serif; font-style: italic; font-weight: 700; letter-spacing: -0.02em"><span style="color: #003087">Pay</span><span style="color: #009CDE">Pal</span></span></a>
+        <a href="{{ hrefO }}" class="btn" style="width: 100%; min-height: 52px; justify-content: center; text-align: center; box-sizing: border-box; background: #FFC71F; color: #111111; border-color: #FFC71F; font-weight: 700; font-size: 17px; border-radius: 999px; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; text-decoration: none; margin-top: 4px" style-hover="background: #FFD75A; border-color: #FFD75A; color: #111111"><span>Adotta Oro · {{ pO }} €</span><span aria-hidden="true" style="font-family: Verdana, sans-serif; font-style: italic; font-weight: 700; letter-spacing: -0.02em"><span style="color: #003087">Pay</span><span style="color: #003087">Pal</span></span></a>
         
       </article>
     </div>
@@ -309,7 +321,7 @@
   </section>
 
   <footer class="piede">
-<p class="voci"><a href="mailto:superetnafood@gmail.com">superetnafood@gmail.com</a><a href="https://www.instagram.com/superetnafood" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/superetnafood" target="_blank" rel="noopener">Facebook</a><a href="privacy.html">Privacy</a><a href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">Cookie policy</a><a class="preferenze-cookie" href="#">Preferenze cookie</a></p>
+<p class="voci"><a href="mailto:superetnafood@gmail.com">superetnafood@gmail.com</a><a href="https://www.instagram.com/superetnafood" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/superetnafood" target="_blank" rel="noopener">Facebook</a><a href="privacy.html">Privacy</a><a href="https://www.iubenda.com/privacy-policy/64645088/cookie-policy" target="_blank" rel="noopener">Cookie policy</a><a href="adotta.html#condizioni">Condizioni adozioni</a><a href="yellow-month.html#condizioni">Condizioni Yellow Month</a><a class="preferenze-cookie iubenda-cs-preferences-link" href="#">Preferenze cookie</a></p>
 <p>Super Etna Food — azienda agricola Antonio Grasso · Via Stazione 83, 95024 Acireale (CT) · P.IVA 06189010876 · Si vende direttamente dal produttore</p>
 <p style="margin: 0">SuperEtnaFood è un marchio depositato: nome e logo non si possono usare senza autorizzazione.</p>
 </footer>

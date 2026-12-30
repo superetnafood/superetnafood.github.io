@@ -13,9 +13,15 @@
       });
     });
   }
+  /* Google Consent Mode v2: tutto negato in partenza, poi aggiornato con la scelta del visitatore. */
+  window.dataLayer = window.dataLayer || [];
+  function consenso() { window.dataLayer.push(arguments); }
+  consenso('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
   function applica() {
     var f = window.SEFconsenso || {};
     if (!scelte) return;
+    var ann = scelte['5'] ? 'granted' : 'denied';
+    consenso('consent', 'update', { ad_storage: ann, ad_user_data: ann, ad_personalization: ann, analytics_storage: scelte['4'] ? 'granted' : 'denied' });
     if ((partiti.misura && !scelte['4']) || (partiti.annunci && !scelte['5'])) {
       if (!scelte['4']) cancella(/^_ga/);
       if (!scelte['5']) cancella(/^_fb/);

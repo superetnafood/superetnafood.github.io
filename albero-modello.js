@@ -1,6 +1,6 @@
 /* Albero 3D "Limone 3D" (modello 001) — estratto da mappa-3d.html del gestionale superetnafood */
 (function(){
-  var URL3='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', attesa=null;
+  var URL3='librerie/three-r128.min.js', attesa=null;
   function carica(){ if(window.THREE) return Promise.resolve(); if(attesa) return attesa;
     attesa=new Promise(function(ok,ko){ var s=document.createElement('script'); s.src=URL3; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); return attesa; }
   var GEO={};
