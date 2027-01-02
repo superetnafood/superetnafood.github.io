@@ -25,7 +25,7 @@ const PREZZI = {
 };
 // Yellow Month: cassette di limoni pagate online. Anche qui il prezzo vero lo decide questo file.
 // A mano (Catania e Acireale) la cassetta è piena: 5 e 10 kg. Spedita pesa meno, per restare nelle fasce del corriere.
-const CASSETTE = { '4,5': { italia: 17.49, catania: 5, aMano: '5' }, '9': { italia: 28.59, catania: 10, aMano: '10' } };
+const CASSETTE = { '4,5': { italia: 12.99, catania: 5, aMano: '5' }, '9': { italia: 19.59, catania: 10, aMano: '10' } };
 const YELLOW = { dal: '2026-12-28', al: '2027-01-31', calendario: 'https://www.superetnafood.it/regali/calendario-2027-08a758c2.pdf', gioco: 'https://www.superetnafood.it/battaglia/?codice=' };
 const CODICI_YELLOW = ''; // i 20 codici del gioco, separati da spazi: solo nella copia incollata su Google, mai su GitHub
 const ORE_PRENOTAZIONE = 6; // un albero scelto ma non pagato torna libero dopo queste ore
