@@ -329,7 +329,7 @@ if (!SEF_SITO_VERO) SEF_API_URL = '';
       var quando = gm ? gm[3] + '/' + gm[2] + '/' + gm[1] : (il ? S.data(il) : '');
       var sopra = [];
       if (logo) sopra.push({ img: logo, h: 240 });
-      sopra.push({ t: 'AZIENDA AGRICOLA ETNEA · ADOTTA UN LIMONE', f: SAN(600), s: 30, c: '#7A3E22', gap: 28, uno: true });
+      sopra.push({ t: 'AZIENDA AGRICOLA · ADOTTA UN LIMONE', f: SAN(600), s: 30, c: '#7A3E22', gap: 28, uno: true });
       sopra.push({ t: "Questo è il mio albero di limoni ai piedi dell’Etna", f: SER(400, true), s: 76, c: '#5C2E18', gap: 24, lh: 1.15 });
       var sotto = [];
       if (d.nome) sotto.push({ t: d.nome, f: SER(500), s: 88, c: '#201e1d', gap: 40, lh: 1.1 });

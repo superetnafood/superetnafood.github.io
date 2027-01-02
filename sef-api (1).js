@@ -291,7 +291,7 @@ var SEF_API_URL = 'https://script.google.com/macros/s/AKfycbw3Vcfpfp7dEOBsCJg93P
       var info = [d.varieta, d.posizione, d.impianto ? 'piantato nel ' + d.impianto : ''].filter(Boolean).join(' · ');
       var sopra = [];
       if (logo) sopra.push({ img: logo, h: 240 });
-      sopra.push({ t: 'AZIENDA AGRICOLA ETNEA · ADOTTA UN LIMONE', f: SAN(600), s: 30, c: '#7A3E22', gap: 28, uno: true });
+      sopra.push({ t: 'AZIENDA AGRICOLA · ADOTTA UN LIMONE', f: SAN(600), s: 30, c: '#7A3E22', gap: 28, uno: true });
       sopra.push({ t: 'Certificato di adozione', f: SER(500), s: 100, c: '#5C2E18', gap: 18, uno: true, lh: 1.1 });
       sopra.push({ t: 'Si certifica che', f: SER(400, true), s: 44, c: '#3a2a20', gap: 26 });
       sopra.push({ t: d.adottante || '—', f: SER(500), s: 84, c: '#201e1d', gap: 8, uno: true, lh: 1.1 });
